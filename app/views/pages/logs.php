@@ -43,7 +43,11 @@
                     include '../partials/page_heading.php';
                     page_heading([
                         'title' => 'Logs',
-                        'show_button' => false
+                        'show_button' => true,
+                        'button_text'=>'Upload to repo',
+                        'button_link'=>'#upload-repo',
+                        'button_color'=>'danger',
+                        'button_icon'=>'fa-upload',
                     ]);
                     ?>
 

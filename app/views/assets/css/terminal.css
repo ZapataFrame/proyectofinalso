@@ -70,6 +70,7 @@
 /* scanlines */
 .scanlines:after {
   content: "";
+  z-index: 1;
   border-radius: 20px;
   display: absolute;
   position: absolute;
@@ -92,19 +93,5 @@
 @keyframes scanlines {
   0% {
     background-position: 0 100%;
-  }
-}
-/* Para compatibilidad con dispositivos de momento moviles */
-/*  esconder la sidebar */
-@media (max-device-width: 480px) {
-  .sidebar {
-    width: 0px;
-    height: 0px;
-    visibility: hidden;
-  }
-
-  /* que ocupe todo el espacio la terminal */
-  .terminal {
-    width: calc(100vw - 20px);
   }
 }

@@ -42,7 +42,7 @@
                     <?php
                     include '../partials/page_heading.php';
                     page_heading([
-                        'title' => 'Dashboard Principal',
+                        'title' => 'Bienvenido $usuario',
                         'show_button' => true,
                         'button_text' => 'Generate Report',
                         'button_link' => '/reportes/pdf',
@@ -301,9 +301,9 @@
     <!-- End of Page Wrapper -->
 
     <?php
-    include("../templates/scroll-to-top.php");
-    include("../templates/logout-modal.php");
-    include("../templates/scripts.php");
+    include_once("../templates/scroll-to-top.php");
+    include_once("../templates/logout-modal.php");
+    include_once("../templates/scripts.php");
     ?>
 
 </body>

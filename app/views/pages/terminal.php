@@ -73,6 +73,7 @@
         include("../templates/logout-modal.php");
         include("../templates/scripts.php");
         ?>
+        <script src="../assets/js/terminal/models/Historial.js"></script>
         <script src="../assets/js/terminal/terminal.js"></script>
 
 </body>

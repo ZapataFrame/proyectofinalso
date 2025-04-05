@@ -3,7 +3,8 @@ const output = document.getElementById("output-terminal");
 const input = document.getElementById("input-terminal");
 
 // Obtener el directorio actual
-var directorio_actual = TERMINAL_START_URL;
+var directorio_actual = '../';
+const BASE_URL = window.location.origin;
 
 const historial = new HistorialComandos();
 
@@ -71,7 +72,7 @@ function executeCommand(command) {
   input.value = "";
 
   
-  fetch(`${BASE_PATH}/handlers/command_handler.php`, {
+  fetch(`${BASE_URL}/proyectofinal/app/controllers/command_controller.php`, {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body:

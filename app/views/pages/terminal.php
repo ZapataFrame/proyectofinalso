@@ -20,6 +20,7 @@
 
     <!-- Custom styles for this template-->
     <link href="../assets/css/sb-admin-2.min.css" rel="stylesheet">
+    <link href="../assets/css/terminal.css" rel="stylesheet">
 
 </head>
 
@@ -47,6 +48,15 @@
                     ]);
                     ?>
 
+                    <section class="terminal-container">
+                        <div class="terminal scanlines">
+                            <div class="output-section" id="output-terminal"><?php echo '$TERMINAL_START_URL'  ?> $</div>
+                            <div class="input-section">
+                                <input id="input-terminal" oninput="onChange_handler()" onkeypress="keypress_handler(event)"
+                                    onkeydown="keydown_handler(event)" type="text" placeholder="Ingresar comando. . .">
+                            </div>
+                        </div>
+                    </section>
 
                 </div>
                 <!-- End of Main Content -->
@@ -63,6 +73,7 @@
         include("../templates/logout-modal.php");
         include("../templates/scripts.php");
         ?>
+        <script src="../assets/js/terminal/terminal.js"></script>
 
 </body>
 

@@ -104,6 +104,116 @@
                     </div>
                     <!-- Content Row -->
 
+                    <?php include("../partials/card.php") ?>
+                    <!-- Disk used -->
+                    <div class="row">
+                        <div class="col-xl-8 col-lg-7">
+                            <?php
+                            card([
+                                'header' => 'Disk used <span class="badge badge-success">Well</span>',
+                                'dropdown' => true,
+                                'dropdown_items' => [
+                                    ['href' => "#query", 'name' => '<i class="fas fa-terminal"></i> Consola SQL'],
+                                    ['href' => "#backup", 'name' => '<i class="fas fa-database"></i> Respaldar']
+                                ],
+                                'body' => '
+                                    <div class="chart-area">
+                                        <canvas id="myAreaChart"></canvas>
+                                    </div>'
+                            ]);
+                            ?>
+                        </div>
+                        <div class="col-xl-4 col-lg-7">
+                            <?php
+                            card([
+                                'header' => 'Disk Usage <span class="badge badge-success">Well</span>',
+                                'body' => 'Some stuff there like button {days weeks months}. .. '
+                            ]);
+                            ?>
+                        </div>
+                    </div>
+                    <!-- Memory -->
+                    <div class="row">
+                        <div class="col-xl-8 col-lg-7">
+                            <?php
+                            card([
+                                'header' => 'Memory <span class="badge badge-success">Well</span>',
+                                'dropdown' => true,
+                                'dropdown_items' => [
+                                    ['href' => "#query", 'name' => '<i class="fas fa-terminal"></i> Consola SQL'],
+                                    ['href' => "#backup", 'name' => '<i class="fas fa-database"></i> Respaldar']
+                                ],
+                                'body' => '
+                                    <div class="chart-area">
+                                        <canvas id="myAreaChart"></canvas>
+                                    </div>'
+                            ]);
+                            ?>
+                        </div>
+                        <div class="col-xl-4 col-lg-7">
+                            <?php
+                            card([
+                                'header' => 'Memory <span class="badge badge-success">Well</span>',
+                                'body' => 'Some stuff there like button {days weeks months}. .. '
+                            ]);
+                            ?>
+                        </div>
+                    </div>
+                    <!-- CPU usage -->
+                    <div class="row">
+                        <div class="col-xl-8 col-lg-7">
+                            <?php
+                            card([
+                                'header' => 'CPU usage <span class="badge badge-danger">Bad</span>',
+                                'dropdown' => true,
+                                'dropdown_items' => [
+                                    ['href' => "#query", 'name' => '<i class="fas fa-terminal"></i> Consola SQL'],
+                                    ['href' => "#backup", 'name' => '<i class="fas fa-database"></i> Respaldar']
+                                ],
+                                'body' => '
+                                    <div class="chart-area">
+                                        <canvas id="myAreaChart"></canvas>
+                                    </div>'
+                            ]);
+                            ?>
+                        </div>
+                        <div class="col-xl-4 col-lg-7">
+                            <?php
+                            card([
+                                'header' => 'CPU usage <span class="badge badge-danger">Bad</span>',
+                                'body' => 'Some stuff there like button {days weeks months}. .. '
+                            ]);
+                            ?>
+                        </div>
+                    </div>
+                    <!-- Temp -->
+                    <div class="row">
+                        <div class="col-xl-8 col-lg-7">
+                            <?php
+                            card([
+                                'header' => 'Temp <span class="badge badge-warning">meh</span>',
+                                'dropdown' => true,
+                                'dropdown_items' => [
+                                    ['href' => "#query", 'name' => '<i class="fas fa-terminal"></i> Consola SQL'],
+                                    ['href' => "#backup", 'name' => '<i class="fas fa-database"></i> Respaldar']
+                                ],
+                                'body' => '
+                                    <div class="chart-area">
+                                        <canvas id="myAreaChart"></canvas>
+                                    </div>'
+                            ]);
+                            ?>
+                        </div>
+                        <div class="col-xl-4 col-lg-7">
+                            <?php
+                            card([
+                                'header' => 'Temp <span class="badge badge-warning">Meh</span>',
+                                'body' => 'Some stuff there like button {days weeks months}. .. '
+                            ]);
+                            ?>
+                        </div>
+                    </div>
+
                 </div>
                 <!-- End of Main Content -->
 

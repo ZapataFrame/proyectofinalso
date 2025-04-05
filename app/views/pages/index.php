@@ -57,63 +57,6 @@
                     // ]);
                     ?>
 
-                    <!-- Content Row -->
-                    <div class="row">
-                        <!-- small_cards -->
-                        <?php
-                        include("../partials/small_card.php");
-
-                        // obviamente esto lo voy a quitar de aqui
-                        $disk_used = shell_exec('df -h / | awk \'NR==2 {print $5}\' | sed \'s/%//\'');
-                        $mem_used = shell_exec('free -m | awk \'/Mem:/ {printf "%.0f", $3/$2 * 100}\'');
-                        $cpu_used = shell_exec('top -bn1 | grep "Cpu(s)" | awk \'{print 100 - $8}\'');
-                        $cpu_temp = shell_exec('cat /sys/class/thermal/thermal_zone*/temp | awk \'{print $1/1000}\'');
-
-                        // Disco usado
-                        small_card([
-                            'title' => 'Disco Usado',
-                            'value' => "$disk_used%",
-                            'show_progress' => true,
-                            'progress_value' => $disk_used,
-                            'color' => 'info',
-                            'icon' => 'fa-hard-drive'
-                        ]);
-
-                        // Memoria usada
-                        small_card([
-                            'title' => 'Memoria',
-                            'value' => "$mem_used%",
-                            'show_progress' => true,
-                            'progress_value' => $mem_used,
-                            'color' => 'warning',
-                            'icon' => 'fa-memory'
-                        ]);
-
-                        //Cpu usage
-                        small_card([
-                            'title' => 'CPU Usage',
-                            'value' => "$cpu_used%",
-                            'show_progress' => true,
-                            'progress_value' => $cpu_used,
-                            'color' => 'danger',
-                            'icon' => 'fa-microchip'
-                        ]);
-
-                        // Temperature
-                        small_card([
-                            'title' => 'Temperatura',
-                            'value' => "$cpu_temp°C",
-                            'show_progress' => true,
-                            'progress_value' => $cpu_temp,
-                            'color' => 'success',
-                            'icon' => 'fa-temperature-high'
-                        ]);
-                        ?>
-
-                    </div>
-
-                    <!-- Content Row -->
-
                     <div class="row">
 
                         <!-- Area Chart -->

@@ -37,7 +37,7 @@ function small_card(array $config)
                             <?= $title ?>
                         </div>
 
-                        <?php if ($config['show_progress']): ?>
+                        <?php if ($show_progress): ?>
                             <!-- Versión con barra de progreso -->
                             <div class="row no-gutters align-items-center">
                                 <div class="col-auto">

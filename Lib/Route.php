@@ -23,12 +23,22 @@ class Route
 
         foreach (self::$routes[$method] as $route => $callback) {
             // echo $route . " con " . $uri . "<br>";
+
+
             if ($route == $uri) {
-                $callback();
+                if (is_callable($callback)) {
+                    $response = $callback();
+                };
+
+                if (is_array($callback)) {
+                    $controller = new $callback[0];
+                    $response = $controller->{$callback[1]}();
+                }
+
                 return;
             }
         }
-        
+
         //implementar la pagina not found
         echo "404 not found";
     }

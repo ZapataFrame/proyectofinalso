@@ -1,0 +1,97 @@
+/* Paleta de colores Mocha by cattpuccin https://catppuccin.com/palette/ */
+
+/* Base:      #24273a   (color del background)*/
+/* Text:      #cad3f5   (color del texto en general)*/
+
+/* Surface 0: #363a4f   (color de header)*/
+/* Crust:     #181926   (color del sidebar)*/
+/* Mantle:    #1e2030   (color del sidebar li) */
+/* Surface 1: #45475a   (color del panel del li)*/
+/* Crust:     #181926   (color del fondo de la terminal)*/
+/* Mantle:    #1e2030   (color del fondo del output)*/
+
+/* Green:     #a6da95   (color del texto terminal)*/
+
+
+/* Estilos de la terminal */
+.terminal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  margin: 10px;
+  width: 100%;
+  height: calc(100vh - 200px);
+  border-radius: 20px;
+
+  background-color: #181926;
+  color: #a6da95;
+
+  font-family: system-ui;
+}
+
+.terminal * {
+  margin: 10px;
+  width: calc(100% - 20px);
+}
+
+.terminal .output-section {
+  height: calc(100% - 90px);
+  width: calc(100% - 30px);
+  padding-left: 10px;
+  padding-top: 10px;
+
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  white-space: pre-wrap;
+  scrollbar-width: none;
+  background-color: #1e2030;
+
+  overflow-y: auto;
+  overflow-x: auto;
+}
+.terminal .input-section {
+  margin-top: 0px;
+  height: 30px;
+}
+
+.terminal .input-section input {
+  background-color: #181926;
+  height: 100%;
+  border: none;
+  color: #a6da95;
+}
+
+.terminal .input-section input:focus {
+  outline: none;
+  color: #a6da95;
+}
+
+/* scanlines */
+.scanlines:after {
+  content: "";
+  z-index: 1;
+  border-radius: 20px;
+  display: absolute;
+  position: absolute;
+  /* para que puedas dar click atravez de el div */
+  pointer-events: none;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  background: linear-gradient(
+    to bottom,
+    transparent 50%,
+    rgba(0, 0, 0, 0.5) 50%
+  );
+  background-size: 100% 4px;
+  animation: scanlines 1s steps(50) infinite;
+}
+
+@keyframes scanlines {
+  0% {
+    background-position: 0 100%;
+  }
+}

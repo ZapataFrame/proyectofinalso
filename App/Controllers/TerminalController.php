@@ -15,7 +15,7 @@ class TerminalController
     
 // debo de agregar un verificador si esta autorizado el usuario para enviar post ...
 // porque sino cualquiera puede mandar... y no estaria chido que me hicieran un rm (ó﹏ò｡)
-
+// tambien se supone que deberia ser un modelo el que se encargue todo acerca del manejo de comandos y no un controlador
     public static function commandHandler()
     {
         $command = urldecode($_POST["command"]);
@@ -94,7 +94,7 @@ class TerminalController
                 ]
             );
         } catch (Exception $e) {
-            echo "Error inesperado al guardar los logs " . $e;
+            // echo "Error inesperado al guardar los logs " . $e;
         }
     }
     

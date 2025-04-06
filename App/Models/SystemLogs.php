@@ -1,6 +1,7 @@
 <?php
 namespace App\Models;
 use Config\Logs;
+use Lib\DatabaseConnection;
 use Exception;
 class SystemLogs
 {
@@ -78,10 +79,10 @@ class SystemLogs
      * Método para rotar logs antiguos
      * @param int $retentionDays Días para mantener logs
      */
-    public function rotate($retentionDays = 30)
+    public function rotate()
     {
         $archivosLog = glob($this->LOGS_PATH . '*.log');
-        $limiteAntiguo = strtotime("-{$retentionDays} days");
+        $limiteAntiguo = strtotime("-{$this->RETENTION_DAYS} days");
 
         foreach ($archivosLog as $archivo) {
             $fechaArchivo = filemtime($archivo);
@@ -133,13 +134,14 @@ class SystemLogs
     {
         // guardar el log en la base de datoss
         try {
-            require_once __DIR__ . '/../../config/conexion_bd.php';
+            $conexion = DatabaseConnection::getInstance();
             $stmt = $conexion->prepare("INSERT INTO logs (type, action, message, username, ip, context) VALUES (?, ?, ?, ?, ?, ?)");
             $stmt->bind_param("ssssss", $type, $action, $message, $username, $ip, $context);
             $stmt->execute();
         } catch (Exception $e) {
             error_log("Error al guardar log en base de datos: " . $e->getMessage());
         }
+        DatabaseConnection::closeConnection();
     }
 }
 ?>

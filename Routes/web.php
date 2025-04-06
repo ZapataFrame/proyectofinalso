@@ -1,12 +1,11 @@
 <?php
 use Lib\Route;
 use App\Controllers\TerminalController;
+use App\Controllers\Pages\HomeController;
 
 Route::get(
     '/',
-    function () {
-        echo "hola desde la pagina principal";
-    }
+    [HomeController::class,'index']
 );
 Route::get(
     '/login',

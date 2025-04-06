@@ -1,17 +1,13 @@
 <!-- Sidebar -->
- <?php 
-    $icon = "fa-gamepad";
-    $title = "ZapataFrame";
-?>
 
 <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
 
     <!-- Sidebar - Brand -->
-    <a class="sidebar-brand d-flex align-items-center justify-content-center" href="index.php">
+    <a class="sidebar-brand d-flex align-items-center justify-content-center" href="<?= BASE_PATH . '/' ?>">
         <div class="sidebar-brand-icon rotate-n-15">
-            <i class="fas <?=$icon?>"></i>
+            <i class="fas fa-gamepad"></i>
         </div>
-        <div class="sidebar-brand-text mx-3"><?=$title?></div>
+        <div class="sidebar-brand-text mx-3">Zapataframe</div>
     </a>
 
     <!-- Divider -->
@@ -19,7 +15,7 @@
 
     <!-- Nav Item - Terminal -->
     <li class="nav-item">
-        <a class="nav-link" href="terminal.php">
+        <a class="nav-link" href="terminal">
             <i class="fas fa-fw fa-terminal"></i>
             <span>Terminal</span></a>
     </li>
@@ -42,8 +38,8 @@
         <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
             <div class="bg-white py-2 collapse-inner rounded">
                 <h6 class="collapse-header">Gestionar:</h6>
-                <a class="collapse-item" href="usuarios.php">Usuarios</a>
-                <a class="collapse-item" href="servicios.php">Servicios</a>
+                <a class="collapse-item" href="usuarios">Usuarios</a>
+                <a class="collapse-item" href="servicios">Servicios</a>
             </div>
         </div>
     </li>
@@ -58,8 +54,8 @@
         <div id="collapseUtilities" class="collapse" aria-labelledby="headingUtilities" data-parent="#accordionSidebar">
             <div class="bg-white py-2 collapse-inner rounded">
                 <h6 class="collapse-header">Custom Utilities:</h6>
-                <a class="collapse-item" href="monitoreo.php">Monitoreo</a>
-                <a class="collapse-item" href="logs.php">Logs</a>
+                <a class="collapse-item" href="monitoreo">Monitoreo</a>
+                <a class="collapse-item" href="logs">Logs</a>
             </div>
         </div>
     </li>
@@ -74,7 +70,7 @@
 
     <!-- Nav Item - Documentacion -->
     <li class="nav-item">
-        <a class="nav-link" href="manuales.php">
+        <a class="nav-link" href="manuales">
             <i class="fas fa-fw fa-book"></i>
             <span>Manuales</span></a>
     </li>
@@ -90,7 +86,7 @@
 
     <!-- Nav Item - Soporte -->
     <li class="nav-item">
-        <a class="nav-link" href="soporte.php">
+        <a class="nav-link" href="soporte">
             <i class="fas fa-fw fa-headset"></i>
             <span>Soporte</span></a>
     </li>

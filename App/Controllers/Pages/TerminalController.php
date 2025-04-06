@@ -1,14 +1,19 @@
 <?php
-namespace App\Controllers;
+namespace App\Controllers\Pages;
 
+use App\Controllers\Controller;
 use Config\Paths;
 use Config\Commands;
 use App\Models\SystemLogs;
 use Config\Terminal;
 use Exception;
 
-class TerminalController
+class TerminalController extends Controller
 {
+    public function index(){
+        return $this->view('terminal');
+    }
+
     // private $logs = new SystemLogs();
     private $SCRIPTS_PATH = Paths::SCRIPTS_PATH;
     private $IS_SUDO_ALLOWED = Terminal::IS_SUDO_ALLOWED;

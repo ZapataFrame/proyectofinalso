@@ -1,9 +1,14 @@
 <?php
-use App\Controllers\AuthController;
+use App\Controllers\Pages\ManualesController;
 use Lib\Route;
-
+use App\Controllers\AuthController;
+use App\Controllers\Pages\LogsController;
+use App\Controllers\Pages\MonitoreoController;
+use App\Controllers\Pages\ServiciosController;
+use App\Controllers\Pages\SoporteController;
+use App\Controllers\Pages\UsuariosController;
 use App\Controllers\Pages\LoginController;
-use App\Controllers\TerminalController;
+use App\Controllers\Pages\TerminalController;
 use App\Controllers\Pages\HomeController;
 
 Route::get(
@@ -17,60 +22,50 @@ Route::get(
 Route::get(
     '/register',
     function () {
-        echo "hola desde la pagina register";
+        echo "Esta es la pagina de registro";
     }
 );
 Route::get(
     '/logout',
-    [AuthController::class,'logout']
+    [AuthController::class, 'logout']
 );
 
 Route::get(
     '/home',
-    function () {
-        echo "hola desde la pagina principal";
-    }
+    [HomeController::class, 'index']
 );
 
 Route::get(
     '/terminal',
-    function () {
-        echo "hola desde la pagina principal";
-    }
+    [TerminalController::class, 'index']
 );
 Route::get(
     '/usuarios',
-    function () {
-        echo "hola desde la pagina principal";
-    }
+    [UsuariosController::class, 'index']
 );
 
 Route::get(
     '/servicios',
-    function () {
-        echo "hola desde la pagina principal";
-    }
+    [ServiciosController::class, 'index']
 );
 
 Route::get(
     '/monitoreo',
-    function () {
-        echo "hola desde la pagina principal";
-    }
+    [MonitoreoController::class, 'index']
 );
 
 Route::get(
     '/logs',
-    function () {
-        echo "hola desde la pagina principal";
-    }
+    [LogsController::class, 'index']
 );
 
 Route::get(
+    '/manuales',
+    [ManualesController::class, 'index']
+);
+Route::get(
     '/soporte',
-    function () {
-        echo "hola desde la pagina principal";
-    }
+    [SoporteController::class, 'index']
 );
 Route::post(
     '/exucute-command',
@@ -80,7 +75,7 @@ Route::post(
 );
 Route::post(
     '/login',
-    [AuthController::class,'login']
+    [AuthController::class, 'login']
 );
 Route::dispatch();
 ?>

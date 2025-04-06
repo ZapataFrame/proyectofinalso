@@ -12,14 +12,14 @@
     <title>Zapataframe - Usuarios</title>
 
     <!-- Custom fonts for this template-->
-    <link href="../assets/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
     <link rel="shortcut icon" href="../assets/img/undraw_rocket.svg" />
     <link
         href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
         rel="stylesheet">
 
     <!-- Custom styles for this template-->
-    <link href="../assets/css/sb-admin-2.min.css" rel="stylesheet">
+    <link href="css/sb-admin-2.min.css" rel="stylesheet">
 
 </head>
 
@@ -27,20 +27,20 @@
 
     <!-- Page Wrapper -->
     <div id="wrapper">
-        <?php include("../templates/sidebar.php"); ?>
+        <?php include(VIEWS_PATH . "/Templates/sidebar.php"); ?>
 
         <!-- Content Wrapper -->
         <div id="content-wrapper" class="d-flex flex-column">
 
             <!-- Main Content -->
             <div id="content">
-                <?php include("../templates/topbar.php"); ?>
+                <?php include(VIEWS_PATH . "/Templates/topbar.php"); ?>
 
                 <!-- Begin Page Content -->
                 <div class="container-fluid">
 
                     <?php
-                    include '../partials/page_heading.php';
+                    include VIEWS_PATH . '/Partials/page_heading.php';
                     page_heading([
                         'title' => 'Usuarios',
                         'show_button' => false
@@ -51,7 +51,7 @@
                 </div>
                 <!-- End of Main Content -->
 
-                <?php include("../templates/footer.php"); ?>
+                <?php include(VIEWS_PATH . "/Templates/footer.php"); ?>
             </div>
             <!-- End of Content Wrapper -->
 
@@ -59,9 +59,9 @@
         <!-- End of Page Wrapper -->
 
         <?php
-        include("../templates/scroll-to-top.php");
-        include("../templates/logout-modal.php");
-        include("../templates/scripts.php");
+        include(VIEWS_PATH . "/Templates/scroll-to-top.php");
+        include(VIEWS_PATH . "/Templates/logout-modal.php");
+        include(VIEWS_PATH . "/Templates/scripts.php");
         ?>
 
 </body>

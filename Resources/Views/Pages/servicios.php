@@ -12,14 +12,14 @@
     <title>Zapataframe - Servicios</title>
 
     <!-- Custom fonts for this template-->
-    <link href="../assets/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
     <link rel="shortcut icon" href="../assets/img/undraw_rocket.svg" />
     <link
         href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
         rel="stylesheet">
 
     <!-- Custom styles for this template-->
-    <link href="../assets/css/sb-admin-2.min.css" rel="stylesheet">
+    <link href="css/sb-admin-2.min.css" rel="stylesheet">
 
 </head>
 
@@ -27,19 +27,19 @@
 
     <!-- Page Wrapper -->
     <div id="wrapper">
-        <?php include("../templates/sidebar.php"); ?>
+        <?php include VIEWS_PATH . "/Templates/sidebar.php"; ?>
 
         <!-- Content Wrapper -->
         <div id="content-wrapper" class="d-flex flex-column">
 
             <!-- Main Content -->
             <div id="content">
-                <?php include("../templates/topbar.php"); ?>
+                <?php include VIEWS_PATH . "/Templates/topbar.php"; ?>
 
                 <!-- Begin Page Content -->
                 <div class="container-fluid">
                     <?php
-                    include '../partials/page_heading.php';
+                    include VIEWS_PATH . '/Partials/page_heading.php';
                     page_heading([
                         'title' => 'Administración de Servicios',
                         'subtitle' => 'Monitor y control de servicios críticos',
@@ -52,7 +52,7 @@
                     <!-- Status Grid -->
                     <div class="row mb-4">
                         <?php
-                        include '../partials/small_card.php';
+                        include VIEWS_PATH . '/Partials/small_card.php';
                         small_card(['title' => 'Servicios Activos', 'value' => '8', 'color' => 'success', 'icon' => 'fa-server', 'trend' => 'up']);
                         small_card(['title' => 'En Advertencia', 'value' => '2', 'color' => 'warning', 'icon' => 'fa-exclamation-triangle']);
                         small_card(['title' => 'Servicios Caídos', 'value' => '1', 'color' => 'danger', 'icon' => 'fa-power-off']);
@@ -62,9 +62,9 @@
 
                     <!-- Servicios Esenciales -->
                     <div class="row">
-                    <?php
-                    include '../partials/card.php';
-                    ?>
+                        <?php
+                        include VIEWS_PATH . '/Partials/card.php';
+                        ?>
                         <!-- Servicio 1: PhpMyAdmin (Mejorado) -->
                         <div class="col-lg-6 mb-4">
                             <?php
@@ -189,7 +189,7 @@
                 <!-- End of Main Content -->
             </div>
 
-            <?php include("../templates/footer.php"); ?>
+            <?php include VIEWS_PATH . "/Templates/footer.php"; ?>
         </div>
         <!-- End of Content Wrapper -->
 
@@ -197,9 +197,9 @@
     <!-- End of Page Wrapper -->
 
     <?php
-    include("../templates/scroll-to-top.php");
-    include("../templates/logout-modal.php");
-    include("../templates/scripts.php");
+    include VIEWS_PATH . "/Templates/scroll-to-top.php";
+    include VIEWS_PATH . "/Templates/logout-modal.php";
+    include VIEWS_PATH . "/Templates/scripts.php";
     ?>
 
 </body>

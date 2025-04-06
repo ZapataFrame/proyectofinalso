@@ -1,43 +1,89 @@
 <?php
 namespace App\Models;
 
-use Lib\DatabaseConnection;
-
-class User
+class User extends Model
 {
+    protected $table = 'usuarios';
+    
     private $id;
     private $username;
     private $password;
 
-    public function __construct(string $username, string $password)
+    public function __construct(string $username = '', string $password = '')
     {
+        parent::__construct();
         $this->username = $username;
         $this->password = $password;
     }
 
     public function validate(): bool
     {
-        $db = DatabaseConnection::getInstance();
-        $query = "SELECT id FROM usuarios WHERE usuario = ? AND contraseña = ?";
-        $stmt = $db->prepare($query);
-        $stmt->bind_param("ss", $this->username, $this->password);
-        $stmt->execute();
-        $result = $stmt->get_result();
+        if (!$this->prepare("SELECT id FROM {$this->table} WHERE usuario = ? AND contraseña = ?")) {
+            return false;
+        }
         
-        if ($result->num_rows > 0) {
-            $data = $result->fetch_assoc();
-            $this->id = $data['id'];
+        $this->bindParams("ss", $this->username, $this->password);
+        
+        if (!$this->execute()) {
+            return false;
+        }
+        
+        $result = $this->fetchAssoc();
+        $this->closeStatement();
+        
+        if ($result) {
+            $this->id = $result['id'];
             return true;
         }
         
         return false;
     }
-    public function getId(): int
+
+    public function create(): bool
     {
-        return $this->id;
+        if (!$this->prepare("INSERT INTO {$this->table} (usuario, contraseña) VALUES (?, ?)")) {
+            return false;
+        }
+        
+        $this->bindParams("ss", $this->username, $this->password);
+        $result = $this->execute();
+        $this->closeStatement();
+        
+        return $result;
     }
-    public function getUsername(): string
+
+    public function updatePassword(string $newPassword): bool
     {
-        return $this->username;
+        if (!$this->prepare("UPDATE {$this->table} SET contraseña = ? WHERE id = ?")) {
+            return false;
+        }
+        
+        $this->bindParams("si", $newPassword, $this->id);
+        $result = $this->execute();
+        $this->closeStatement();
+        
+        return $result;
     }
+
+    public function findByUsername(string $username): ?array
+    {
+        if (!$this->prepare("SELECT * FROM {$this->table} WHERE usuario = ?")) {
+            return null;
+        }
+        
+        $this->bindParams("s", $username);
+        
+        if (!$this->execute()) {
+            return null;
+        }
+        
+        $result = $this->fetchAssoc();
+        $this->closeStatement();
+        
+        return $result ?: null;
+    }
+
+    // Getters
+    public function getId(): int { return $this->id; }
+    public function getUsername(): string { return $this->username; }
 }

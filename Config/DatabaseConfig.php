@@ -1,6 +1,6 @@
 <?php
 namespace Config;
-class Database
+class DatabaseConfig
 {
     const HOST = 'localhost';
     const USERNAME = 'root';

@@ -27,7 +27,7 @@ class AuthController extends Controller
             $this->logs->logEvent('AUTH', 'LOG IN', "SUCCESS");
             $this->redirect('');
         } else {
-            $this->logs->logEvent('AUTH', 'LOG IN', "FAIL", [
+            $this->logs->logEvent('AUTH', 'LOG IN', "FAILURE", [
                 'username' => $username,
                 'ip' => $_SERVER['REMOTE_ADDR']
             ]);

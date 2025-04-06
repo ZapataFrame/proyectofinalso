@@ -1,14 +1,15 @@
 <?php
 namespace App\Models;
 use Config\Logs;
-use Lib\DatabaseConnection;
 use Exception;
-class SystemLogs
+
+class SystemLogs extends Model
 {
     private $LOGS_PATH = Logs::ABSOLUTE_LOGS_PATH;
     private $RETENTION_DAYS = Logs::RETENTION_DAYS;
     private $FORMAT = Logs::FORMAT;
     private $LOGFILE;
+    protected $table = 'logs';
 
     /**
      *  Definir la clase systemLogs
@@ -16,6 +17,7 @@ class SystemLogs
      */
     public function __construct()
     {
+        parent::__construct();
         // Crear directorio de logs si no existe
         if (!is_dir($this->LOGS_PATH)) {
             try {
@@ -42,11 +44,14 @@ class SystemLogs
         $fullpath = $this->LOGS_PATH . $this->LOGFILE;
 
         // si no esta iniciada iniciarla
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
 
         // Preparar entrada de log
         $timestamp = date('Y-m-d H:i:s');
         $ipClient = $_SERVER['REMOTE_ADDR'] ?? 'CLI';
-        $username = $_SESSION['user']['username'] ?? 'SYSTEM';
+        $username = $_SESSION['username'] ?? 'SYSTEM';
         $context = !empty($context) ? json_encode($context) : '';
 
         // Formatear mensaje de log
@@ -68,7 +73,7 @@ class SystemLogs
         }
 
         // Escribir el log en la base de datos
-        $this->saveInDatabase($type, $action, $message, $username, $ipClient, $context);
+        $this->saveLog($type, $action, $message, $username, $ipClient, $context);
 
     }
 
@@ -127,18 +132,17 @@ class SystemLogs
      * @param string $context Información adicional de contexto
      * @return void
      */
-    private function saveInDatabase($type, $action, $message, $username, $ip, $context)
+    private function saveLog($type, $action, $message, $username, $ip, $context)
     {
-        // guardar el log en la base de datoss
         try {
-            $conexion = DatabaseConnection::getInstance();
-            $stmt = $conexion->prepare("INSERT INTO logs (type, action, message, username, ip, context) VALUES (?, ?, ?, ?, ?, ?)");
-            $stmt->bind_param("ssssss", $type, $action, $message, $username, $ip, $context);
-            $stmt->execute();
+            $sql = "INSERT INTO {$this->table} (type, action, message, username, ip, context) VALUES (?, ?, ?, ?, ?, ?)";
+            $this->prepare($sql);
+            $this->bindParams("ssssss", $type, $action, $message, $username, $ip, $context);
+            $this->execute();
+            $this->closeStatement();
         } catch (Exception $e) {
-            error_log("Error al guardar log en base de datos: " . $e->getMessage());
+            error_log("Error al guardar en la base de datos " . $e->getMessage());
         }
-        DatabaseConnection::closeConnection();
     }
 }
 ?>

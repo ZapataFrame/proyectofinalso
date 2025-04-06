@@ -38,8 +38,8 @@
         <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
             <div class="bg-white py-2 collapse-inner rounded">
                 <h6 class="collapse-header">Gestionar:</h6>
-                <a class="collapse-item" href="usuarios">Usuarios</a>
-                <a class="collapse-item" href="servicios">Servicios</a>
+                <a class="collapse-item" href="<?= BASE_PATH.'/usuarios'?>">Usuarios</a>
+                <a class="collapse-item" href="<?= BASE_PATH.'/servicios'?>">Servicios</a>
             </div>
         </div>
     </li>
@@ -53,9 +53,9 @@
         </a>
         <div id="collapseUtilities" class="collapse" aria-labelledby="headingUtilities" data-parent="#accordionSidebar">
             <div class="bg-white py-2 collapse-inner rounded">
-                <h6 class="collapse-header">Custom Utilities:</h6>
-                <a class="collapse-item" href="monitoreo">Monitoreo</a>
-                <a class="collapse-item" href="logs">Logs</a>
+                <h6 class="collapse-header">Dashboard:</h6>
+                <a class="collapse-item" href="<?= BASE_PATH.'/monitoreo'?>">Monitoreo</a>
+                <a class="collapse-item" href="<?= BASE_PATH.'/logs'?>">Logs</a>
             </div>
         </div>
     </li>
@@ -70,7 +70,7 @@
 
     <!-- Nav Item - Documentacion -->
     <li class="nav-item">
-        <a class="nav-link" href="manuales">
+        <a class="nav-link" href="<?= BASE_PATH.'/manuales'?>">
             <i class="fas fa-fw fa-book"></i>
             <span>Manuales</span></a>
     </li>
@@ -86,7 +86,7 @@
 
     <!-- Nav Item - Soporte -->
     <li class="nav-item">
-        <a class="nav-link" href="soporte">
+        <a class="nav-link" href="<?= BASE_PATH.'/soporte' ?>">
             <i class="fas fa-fw fa-headset"></i>
             <span>Soporte</span></a>
     </li>

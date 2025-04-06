@@ -17,7 +17,7 @@ class Route
 
         $uri = $_SERVER['REQUEST_URI'];
         $uri = trim($uri, '/');
-        $uri = str_replace('proyectofinal/public', "", $uri);
+        $uri = str_replace('proyectofinal', "", $uri);
         $uri = ($uri == '') ? '/' : $uri;
         $method = $_SERVER['REQUEST_METHOD'];
 
@@ -46,6 +46,7 @@ class Route
 
         //implementar la pagina not found
         echo "404 not found";
+        echo $uri;
     }
 }
 

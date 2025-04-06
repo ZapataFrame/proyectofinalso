@@ -72,7 +72,7 @@ function executeCommand(command) {
   input.value = "";
 
   
-  fetch(`${BASE_URL}/proyectofinal/app/controllers/command_controller.php`, {
+  fetch(`/proyectofinal/public/exucute-command`, {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body:

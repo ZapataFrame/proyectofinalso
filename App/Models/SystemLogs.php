@@ -1,25 +1,28 @@
 <?php
+namespace App\Models;
+use Config\Logs;
+use Exception;
 class SystemLogs
 {
-    private $LOGS_PATH;
+    private $LOGS_PATH = Logs::ABSOLUTE_LOGS_PATH;
+    private $RETENTION_DAYS = Logs::RETENTION_DAYS;
+    private $FORMAT = Logs::FORMAT;
     private $LOGFILE;
-    private $config = [
-        'BASE_PATH' => '/opt/lampp/htdocs/terminal/logs',
-        'retentionDays' => 30,
-        'logFormat' => "[%s]\t[%s]\t[%s]\t[%s]\t[%s]\t[%s]\t%s\n"
-    ];
 
     /**
      *  Definir la clase systemLogs
      * @param string $LOGS_PATH La ruta absoluta de la carpeta donde se guardaran los logs
      */
-    public function __construct($LOGS_PATH = '/var/log/misistema/')
+    public function __construct()
     {
         // Crear directorio de logs si no existe
-        if (!is_dir($LOGS_PATH)) {
-            mkdir($LOGS_PATH, 0755, true);
+        if (!is_dir($this->LOGS_PATH)) {
+            try {
+                mkdir($this->LOGS_PATH, 0755, true);
+            } catch (Exception $e) {
+                error_log("Error al crear directorio log: " . $e->getMessage());
+            }
         }
-        $this->LOGS_PATH = $LOGS_PATH;
         $this->LOGFILE = date('Y-m-d') . '_system.log';
     }
 
@@ -50,7 +53,7 @@ class SystemLogs
 
         // Formatear mensaje de log
         $line = sprintf(
-            $this->config['logFormat'],
+            $this->FORMAT,
             $timestamp,
             strtoupper($type),
             $action,
@@ -95,19 +98,6 @@ class SystemLogs
             }
         }
     }
-    /**
-     * Configuracion de la clase logs
-     * @param array $config array de configuraciones $array['BASE_PATH'] $array['retentionDays'] array['logFormat']   
-     * @return void
-     */
-    public function configure($config)
-    {
-        $this->config = [
-            'BASE_PATH' => $config['BASE_PATH'] ?? $this->config['BASE_PATH'],
-            'retentionDays' => $config['retentionDays'] ?? $this->config['retentionDays'],
-            'logFormat' => $config['logFormat'] ?? $this->config['logFormat']
-        ];
-    }
 
     /**
      * Método para registrar eventos críticos
@@ -143,7 +133,7 @@ class SystemLogs
     {
         // guardar el log en la base de datoss
         try {
-            require_once __DIR__ . '/../../config/database.php';
+            require_once __DIR__ . '/../../config/conexion_bd.php';
             $stmt = $conexion->prepare("INSERT INTO logs (type, action, message, username, ip, context) VALUES (?, ?, ?, ?, ?, ?)");
             $stmt->bind_param("ssssss", $type, $action, $message, $username, $ip, $context);
             $stmt->execute();

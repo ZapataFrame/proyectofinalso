@@ -18,31 +18,32 @@ class DatabaseConnection
      */
     public static function getInstance(): mysqli
     {
-        try {
-            if (self::$instance === null) {
-                self::$instance = new mysqli(
-                    Database::HOST,
-                    Database::USERNAME,
-                    Database::PASSWORD,
-                    Database::NAME
+        // try {
+        if (self::$instance === null) {
+            self::$instance = new mysqli(
+                Database::HOST,
+                Database::USERNAME,
+                Database::PASSWORD,
+                Database::NAME
+            );
+
+            if (self::$instance->connect_error) {
+                $error = new Exception(
+                    "Error de conexión MySQL: " . self::$instance->connect_error,
+                    self::$instance->connect_errno
                 );
-
-                if (self::$instance->connect_error) {
-                    $error = new Exception(
-                        "Error de conexión MySQL: " . self::$instance->connect_error,
-                        self::$instance->connect_errno
-                    );
-                    throw $error;
-                }
-
-                self::$instance->set_charset("utf8");
+                throw $error;
             }
-            return self::$instance;
-        } catch (Exception $e) {
-            // $logs = new SystemLogs;
-            // queria hacer esto pero en mi clase hago una conexion... por lo que haria un bucle... la ultima vez que lo ejecute me genero 100mb de puro log 
-            // $logs->logError("Database connection", $e);
+
+            self::$instance->set_charset("utf8");
         }
+        return self::$instance;
+        // } catch (Exception $e) {
+        // return false;
+        // $logs = new SystemLogs;
+        // queria hacer esto pero en mi clase hago una conexion... por lo que haria un bucle... la ultima vez que lo ejecute me genero 100mb de puro log 
+        // $logs->logError("Database connection", $e);
+        // }
     }
     /**
      * Para serar la conexion a la base de datos;

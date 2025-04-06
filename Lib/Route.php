@@ -26,9 +26,14 @@ class Route
 
 
             if ($route == $uri) {
+                if ($route != '/login' && !isset($_SESSION['auth'])) {
+                    header("location: " . BASE_PATH . "/login");
+                    exit;
+                }
                 if (is_callable($callback)) {
                     $response = $callback();
-                };
+                }
+                ;
 
                 if (is_array($callback)) {
                     $controller = new $callback[0];

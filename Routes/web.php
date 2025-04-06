@@ -1,23 +1,28 @@
 <?php
+use App\Controllers\AuthController;
 use Lib\Route;
+
+use App\Controllers\Pages\LoginController;
 use App\Controllers\TerminalController;
 use App\Controllers\Pages\HomeController;
 
 Route::get(
     '/',
-    [HomeController::class,'index']
+    [HomeController::class, 'index']
 );
 Route::get(
     '/login',
-    function () {
-        echo "hola desde la pagina login";
-    }
+    [LoginController::class, 'index']
 );
 Route::get(
     '/register',
     function () {
         echo "hola desde la pagina register";
     }
+);
+Route::get(
+    '/logout',
+    [AuthController::class,'logout']
 );
 
 Route::get(
@@ -72,6 +77,10 @@ Route::post(
     function () {
         TerminalController::commandHandler();
     }
+);
+Route::post(
+    '/login',
+    [AuthController::class,'login']
 );
 Route::dispatch();
 ?>

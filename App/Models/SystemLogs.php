@@ -35,21 +35,18 @@ class SystemLogs
      * @param array $contexto Información adicional de contexto
      * @return void
      */
-    public function logEvent($type, $action, $message, $context)
+    public function logEvent($type, $action, $message, $context = [])
     {
         // Generar nombre de archivo basado en fecha
         $this->LOGFILE = date('Y-m-d') . '_system.log';
         $fullpath = $this->LOGS_PATH . $this->LOGFILE;
 
         // si no esta iniciada iniciarla
-        if (session_status() === PHP_SESSION_NONE) {
-            session_start();
-        }
 
         // Preparar entrada de log
         $timestamp = date('Y-m-d H:i:s');
         $ipClient = $_SERVER['REMOTE_ADDR'] ?? 'CLI';
-        $username = $_SESSION['username'] ?? 'SYSTEM';
+        $username = $_SESSION['user']['username'] ?? 'SYSTEM';
         $context = !empty($context) ? json_encode($context) : '';
 
         // Formatear mensaje de log

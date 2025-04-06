@@ -1,1 +1,10 @@
 [2025-04-06 04:08:10]	[SHELL]	[COMMAND]	[SUCCESS]	[SYSTEM]	[::1]	{"input":"ls","output":"App\nautoload.php\nConfig\ndatabase\ndocuments\nLib\nlogs\npublic\nreadme.md\nRoutes\nscripts\n"}
+[2025-04-06 20:07:13]	[AUTH]	[LOG IN]	[SUCCESS]	[SYSTEM]	[::1]	{"id":7,"username":"zapataframe","ip":"::1","login_time":"2025-04-06 20:07:13"}
+[2025-04-06 20:07:20]	[AUTH]	[LOG IN]	[FAIL]	[SYSTEM]	[::1]	{"username":"zapataframe","ip":"::1"}
+[2025-04-06 20:09:12]	[AUTH]	[LOG IN]	[FAIL]	[SYSTEM]	[::1]	{"username":"zapataframe","ip":"::1"}
+[2025-04-06 20:09:20]	[AUTH]	[LOG IN]	[SUCCESS]	[SYSTEM]	[::1]	{"id":7,"username":"zapataframe","ip":"::1","login_time":"2025-04-06 20:09:20"}
+[2025-04-06 20:15:53]	[AUTH]	[LOG IN]	[SUCCESS]	[SYSTEM]	[::1]	{"id":7,"username":"zapataframe","ip":"::1","login_time":"2025-04-06 20:15:53"}
+[2025-04-06 20:27:10]	[AUTH]	[LOG IN]	[SUCCESS]	[zapataframe]	[::1]	
+[2025-04-06 20:27:29]	[AUTH]	[LOG IN]	[SUCCESS]	[zapataframe]	[::1]	
+[2025-04-06 20:30:39]	[AUTH]	[LOG OUT]	[SUCCESS]	[zapataframe]	[::1]	
+[2025-04-06 20:32:17]	[AUTH]	[LOG IN]	[SUCCESS]	[zapataframe]	[::1]	

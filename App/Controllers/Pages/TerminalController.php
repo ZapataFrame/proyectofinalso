@@ -80,7 +80,6 @@ class TerminalController extends Controller
     {
         $allowed_commands = array_keys(Commands::COMMANDS_DATA);
         if (!in_array($com, $allowed_commands)) {
-            echo "Comando no permitido";
             return false;
         }
         return true;

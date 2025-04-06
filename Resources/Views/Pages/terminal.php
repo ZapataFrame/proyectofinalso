@@ -1,4 +1,6 @@
-<!DOCTYPE html>
+<?php 
+use Config\Terminal;
+?><!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -41,7 +43,7 @@
 
                     <section class="terminal-container">
                         <div class="terminal scanlines">
-                            <div class="output-section" id="output-terminal"><?php echo '$TERMINAL_START_URL' ?> $
+                            <div class="output-section" id="output-terminal"><?= Terminal::START_URL ?> $
                             </div>
                             <div class="input-section">
                                 <input id="input-terminal" oninput="onChange_handler()"
@@ -66,6 +68,11 @@
         include_once(VIEWS_PATH . "/Templates/logout-modal.php");
         include_once(VIEWS_PATH . "/Templates/scripts.php");
         ?>
+
+        <script>
+        var BASE_PATH = "<?= BASE_PATH ?>"
+        var TERMINAL_START_URL = "<?= Terminal::START_URL ?>";
+        ;</script>
         <script src="js/terminal/models/Historial.js"></script>
         <script src="js/terminal/terminal.js"></script>
 

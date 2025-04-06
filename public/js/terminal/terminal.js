@@ -3,9 +3,9 @@ const output = document.getElementById("output-terminal");
 const input = document.getElementById("input-terminal");
 
 // Obtener el directorio actual
-var directorio_actual = '../';
-const BASE_URL = window.location.origin;
-
+// estas variables se implementan desde el php donde se accede a este javascript antes de su importacion
+var directorio_actual = TERMINAL_START_URL;
+var BASE_PATH = BASE_PATH;
 const historial = new HistorialComandos();
 
 // Función que maneja el evento keypress del input
@@ -71,8 +71,7 @@ function executeCommand(command) {
   // limpiar el input
   input.value = "";
 
-  
-  fetch(`/proyectofinal/public/exucute-command`, {
+  fetch(BASE_PATH + `/exucute-command`, {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body:

@@ -13,3 +13,25 @@
 [2025-04-06 20:46:20]	[AUTH]	[LOG IN]	[SUCCESS]	[zapataframe]	[::1]	
 [2025-04-06 21:30:56]	[SHELL]	[COMMAND]	[SUCCESS]	[zapataframe]	[::1]	{"input":"ls","output":"App\nautoload.php\nConfig\ndatabase\ndocuments\nLib\nlogs\npublic\nreadme.md\nResources\nRoutes\nscripts\n"}
 [2025-04-06 21:30:57]	[SHELL]	[COMMAND]	[SUCCESS]	[zapataframe]	[::1]	{"input":"pwd","output":"\/opt\/lampp\/htdocs\/proyectofinal\n"}
+[2025-04-06 22:14:15]	[SHELL]	[COMMAND]	[SUCCESS]	[zapataframe]	[::1]	{"input":"ls","output":"App\nautoload.php\nConfig\ndatabase\ndocuments\nLib\nlogs\npublic\nreadme.md\nResources\nRoutes\nscripts\n"}
+[2025-04-06 22:14:58]	[SHELL]	[COMMAND]	[SUCCESS]	[zapataframe]	[::1]	{"input":"pwd","output":"\/opt\/lampp\/htdocs\/proyectofinal\n"}
+[2025-04-06 22:15:00]	[SHELL]	[COMMAND]	[SUCCESS]	[zapataframe]	[::1]	{"input":"ls","output":"App\nautoload.php\nConfig\ndatabase\ndocuments\nLib\nlogs\npublic\nreadme.md\nResources\nRoutes\nscripts\n"}
+[2025-04-06 22:19:56]	[SHELL]	[COMMAND]	[SUCCESS]	[zapataframe]	[::1]	{"input":"ls","output":"Aprender-Comandos\ncaedco\ndashboard\nimg\nproyectofinal\nsistemasoperativos\nterminal\n"}
+[2025-04-06 22:20:03]	[SHELL]	[COMMAND]	[SUCCESS]	[zapataframe]	[::1]	{"input":"ls","output":"bin\nbin.usr-is-merged\nboot\ncdrom\ndev\netc\nhome\nlib\nlib32\nlib64\nlib.usr-is-merged\nlost+found\nmedia\nmnt\nopt\nproc\nroot\nrun\nsbin\nsbin.usr-is-merged\nsrv\nswapfile\nsys\ntmp\nusr\nvar\n"}
+[2025-04-06 22:20:07]	[SHELL]	[COMMAND]	[SUCCESS]	[zapataframe]	[::1]	{"input":"ls","output":"Aprender-Comandos\ncaedco\ndashboard\nimg\nproyectofinal\nsistemasoperativos\nterminal\n"}
+[2025-04-06 22:20:40]	[SHELL]	[COMMAND]	[SUCCESS]	[zapataframe]	[::1]	{"input":"ls","output":"App\nautoload.php\nConfig\ndatabase\ndocuments\nLib\nlogs\npublic\nreadme.md\nResources\nRoutes\nscripts\n"}
+[2025-04-06 22:21:17]	[SHELL]	[COMMAND]	[FAILURE]	[zapataframe]	[::1]	{"input":"mkdir elpepe","output":"mkdir: no se puede crear el directorio \u00abelpepe\u00bb: Permiso denegado\n"}
+[2025-04-06 22:23:04]	[SHELL]	[COMMAND]	[SUCCESS]	[zapataframe]	[::1]	{"input":"sudo ls","output":"App\nautoload.php\nConfig\ndatabase\ndocuments\nLib\nlogs\npublic\nreadme.md\nResources\nRoutes\nscripts\n"}
+[2025-04-06 22:23:10]	[SHELL]	[COMMAND]	[SUCCESS]	[zapataframe]	[::1]	{"input":"sudo mkdir elpepe","output":"\n"}
+[2025-04-06 22:23:12]	[SHELL]	[COMMAND]	[SUCCESS]	[zapataframe]	[::1]	{"input":"ls","output":"App\nautoload.php\nConfig\ndatabase\ndocuments\nelpepe\nLib\nlogs\npublic\nreadme.md\nResources\nRoutes\nscripts\n"}
+[2025-04-06 22:23:18]	[SHELL]	[COMMAND]	[SUCCESS]	[zapataframe]	[::1]	{"input":"sudo rmdir elpepe","output":"\n"}
+[2025-04-06 22:23:19]	[SHELL]	[COMMAND]	[SUCCESS]	[zapataframe]	[::1]	{"input":"ls -a","output":".\n..\nApp\nautoload.php\nConfig\ndatabase\ndocuments\n.git\n.htaccess\nLib\nlogs\npublic\nreadme.md\nResources\nRoutes\nscripts\n"}
+[2025-04-06 22:23:42]	[SHELL]	[COMMAND]	[SUCCESS]	[zapataframe]	[::1]	{"input":"sudo head readme.md","output":"\n"}
+[2025-04-06 22:30:59]	[AUTH]	[LOG OUT]	[SUCCESS]	[zapataframe]	[::1]	
+[2025-04-06 22:31:55]	[AUTH]	[LOG IN]	[SUCCESS]	[zapataframe]	[::1]	
+[2025-04-06 22:32:59]	[AUTH]	[LOG IN]	[SUCCESS]	[zapataframe]	[::1]	
+[2025-04-06 22:33:08]	[AUTH]	[LOG IN]	[SUCCESS]	[zapataframe]	[::1]	
+[2025-04-06 22:33:12]	[AUTH]	[LOG OUT]	[SUCCESS]	[zapataframe]	[::1]	
+[2025-04-06 22:33:58]	[AUTH]	[LOG IN]	[SUCCESS]	[zapataframe]	[::1]	
+[2025-04-06 22:34:00]	[AUTH]	[LOG OUT]	[SUCCESS]	[zapataframe]	[::1]	
+[2025-04-06 22:34:03]	[AUTH]	[LOG IN]	[SUCCESS]	[zapataframe]	[::1]	

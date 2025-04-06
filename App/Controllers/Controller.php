@@ -35,7 +35,7 @@ class Controller
 
     public function redirect($url)
     {
-        header('location: /proyectofinal/public/'.$url);
+        header('location: ' . BASE_PATH . $url);
 
     }
 }

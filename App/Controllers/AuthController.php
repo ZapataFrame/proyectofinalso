@@ -55,7 +55,7 @@ class AuthController extends Controller
     {
         $this->logs->logEvent('AUTH', 'LOG OUT', "SUCCESS");
         session_destroy();
-        $this->redirect('login');
+        $this->redirect('/login');
     }
 
 }

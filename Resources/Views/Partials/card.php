@@ -23,7 +23,7 @@ function card(array $config)
         throw new InvalidArgumentException('El header es requerido');
     }
     ?>
-    <div class="card shadow mb-4">
+    <div class="card shadow mb-4 w-100 h-100">
         <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
             <h6 class="m-0 font-weight-bold text-primary">
                 <?= $header ?>

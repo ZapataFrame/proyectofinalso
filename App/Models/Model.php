@@ -27,16 +27,13 @@ abstract class Model
         );
 
         if ($this->connection->connect_error) {
-            throw new Exception(
-                "Error de conexión MySQL: " . $this->connection->connect_error,
-                $this->connection->connect_errno
-            );
+            // manejar error 
         }
 
         $this->connection->set_charset("utf8mb4");
     }
 
-    protected function prepare(string $sql): bool
+    protected function prepare(string $sql)
     {
         $this->stmt = $this->connection->prepare($sql);
         if (!$this->stmt) {
@@ -46,7 +43,7 @@ abstract class Model
         return true;
     }
 
-    protected function bindParams(string $types, ...$params): bool
+    protected function bindParams(string $types, ...$params)
     {
         return $this->stmt->bind_param($types, ...$params);
     }
@@ -70,7 +67,7 @@ abstract class Model
         return $this->getResult()->fetch_assoc();
     }
 
-    protected function fetchAll(): array
+    protected function fetchAll()
     {
         return $this->getResult()->fetch_all(MYSQLI_ASSOC);
     }
@@ -88,7 +85,6 @@ abstract class Model
         return $this->lastError;
     }
 
-    // Métodos de consulta comunes
     public function all()
     {
         if (!$this->prepare("SELECT * FROM {$this->table}")) {
@@ -99,6 +95,28 @@ abstract class Model
             return [];
         }
 
+        $result = $this->fetchAll();
+        $this->closeStatement();
+        return $result;
+    }
+
+    /**
+     * Summary of latest
+     * @param mixed $limit n cantidad de elementos
+     * @param mixed $orderColumn la columna la cual se va a ordenar la info
+     * @param mixed $orderDirection el orden de la info 'DESC' 'ASC'
+     * @return array los datos regresados de la consulta
+     */
+    public function latest($limit = 10, $orderColumn = 'id', $orderDirection = 'DESC')
+    {
+        $sql = "SELECT * FROM {$this->table} ORDER BY {$orderColumn} {$orderDirection} LIMIT ?";
+        if (!$this->prepare($sql)) {
+            return [];
+        }
+        $this->bindParams("i", $limit);
+        if (!$this->execute()) {
+            return [];
+        }
         $result = $this->fetchAll();
         $this->closeStatement();
         return $result;
@@ -148,8 +166,6 @@ abstract class Model
                 return 'd';
             case 'string':
                 return 's';
-            default:
-                return 'b'; // blob
         }
     }
 

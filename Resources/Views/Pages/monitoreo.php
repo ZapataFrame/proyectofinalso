@@ -45,50 +45,34 @@
                         <?php
                         include VIEWS_PATH . "/Partials/small_card.php";
 
-                        // obviamente esto lo voy a quitar de aqui
-                        $disk_used = trim(shell_exec('df -h / | awk \'NR==2 {print $5}\' | sed \'s/%//\''));
-                        $mem_used = trim(shell_exec('free -m | awk \'/Mem:/ {printf "%.0f", $3/$2 * 100}\''));
-                        $cpu_used = trim(shell_exec('top -bn1 | grep "Cpu(s)" | awk \'{print 100 - $8}\''));
-                        $cpu_temp = trim(shell_exec('cat /sys/class/thermal/thermal_zone*/temp | awk \'{print $1/1000}\''));
-
                         // Disco usado
                         small_card([
-                            'title' => 'Disco Usado',
-                            'value' => "$disk_used%",
+                            'title' => 'Disco',
+                            'value' => $metricas['disk']['usage'] . "%",
                             'show_progress' => true,
-                            'progress_value' => $disk_used,
-                            'color' => 'info',
+                            'progress_value' => $metricas['disk']['usage'],
+                            'color' => $metricas['disk']['color'],
                             'icon' => "fa-memory"
                         ]);
 
                         // Memoria usada
                         small_card([
                             'title' => 'Memoria',
-                            'value' => "$mem_used%",
+                            'value' => $metricas['memory']['usage'] . "%",
                             'show_progress' => true,
-                            'progress_value' => $mem_used,
-                            'color' => 'warning',
+                            'progress_value' => $metricas['memory']['usage'],
+                            'color' => $metricas['memory']['color'],
                             'icon' => 'fa-memory'
                         ]);
 
                         //Cpu usage
                         small_card([
-                            'title' => 'CPU Usage',
-                            'value' => "$cpu_used%",
+                            'title' => 'CPU',
+                            'value' => $metricas['cpu']['usage'] . "%",
                             'show_progress' => true,
-                            'progress_value' => $cpu_used,
-                            'color' => 'danger',
+                            'progress_value' => $metricas['cpu']['usage'],
+                            'color' => $metricas['cpu']['color'],
                             'icon' => 'fa-microchip'
-                        ]);
-
-                        // Temperature
-                        small_card([
-                            'title' => 'Temperatura',
-                            'value' => "$cpu_temp°C",
-                            'show_progress' => true,
-                            'progress_value' => $cpu_temp,
-                            'color' => 'success',
-                            'icon' => 'fa-temperature-high'
                         ]);
                         ?>
 
@@ -97,15 +81,15 @@
 
                     <?php include VIEWS_PATH . '/Partials/card.php' ?>
                     <!-- Disk used -->
-                    <div class="row">
-                        <div class="col-xl-8 col-lg-7">
+                    <div class="row mb-4">
+                        <div class="col-xl-8">
                             <?php
                             card([
-                                'header' => 'Disk used <span class="badge badge-success">Well</span>',
+                                'header' => "Disk usage <span class='badge badge-{$metricas['disk']['color']}'>{$metricas['disk']['status']}</span>",
                                 'dropdown' => true,
                                 'dropdown_items' => [
-                                    ['href' => "#query", 'name' => '<i class="fas fa-terminal"></i> Consola SQL'],
-                                    ['href' => "#backup", 'name' => '<i class="fas fa-database"></i> Respaldar']
+                                    ['href' => "#", 'name' => '<i class="fas fa-terminal"></i> Consola SQL'],
+                                    ['href' => "#", 'name' => '<i class="fas fa-database"></i> Respaldar']
                                 ],
                                 'body' => '
                                     <div class="chart-area">
@@ -114,21 +98,26 @@
                             ]);
                             ?>
                         </div>
-                        <div class="col-xl-4 col-lg-7">
+                        <div class="col-xl-4 ">
                             <?php
                             card([
-                                'header' => 'Disk Usage <span class="badge badge-success">Well</span>',
-                                'body' => 'Some stuff there like button {days weeks months}. .. '
+                                'header' => "Disk Usage <span class='badge badge-{$metricas['disk']['color']}'>{$metricas['disk']['status']}</span>",
+                                'body' => "<div>
+                                    <p><i class='fas fa-hdd'></i> <strong>Disco usada:</strong> {$metricas['disk']['used']}GB</p>
+                                    <p><i class='fas fa-sd-card'></i> <strong>Disco libre:</strong> {$metricas['disk']['free']}GB</p>
+                                    <p><i class='fas fa-database'></i> <strong>Disco Total:</strong> {$metricas['disk']['total']}GB</p>
+                                    <p><i class='fas fa-tachometer-alt'></i> <strong>Disco consumo:</strong> {$metricas['disk']['usage']}%</p>
+                                </div>"
                             ]);
                             ?>
                         </div>
                     </div>
                     <!-- Memory -->
-                    <div class="row">
-                        <div class="col-xl-8 col-lg-7">
+                    <div class="row mb-4">
+                        <div class="col-xl-8 col-lg-3">
                             <?php
                             card([
-                                'header' => 'Memory <span class="badge badge-success">Well</span>',
+                                'header' => "Memory <span class='badge badge-{$metricas['memory']['color']}'>{$metricas['memory']['status']}</span>",
                                 'dropdown' => true,
                                 'dropdown_items' => [
                                     ['href' => "#query", 'name' => '<i class="fas fa-terminal"></i> Consola SQL'],
@@ -141,21 +130,28 @@
                             ]);
                             ?>
                         </div>
-                        <div class="col-xl-4 col-lg-7">
+                        <div class="col-xl-4 col-lg-3">
                             <?php
                             card([
-                                'header' => 'Memory <span class="badge badge-success">Well</span>',
-                                'body' => 'Some stuff there like button {days weeks months}. .. '
+                                'header' => "Memory <span class='badge badge-{$metricas['memory']['color']}'>{$metricas['memory']['status']}</span>",
+                                'body' => "<div>
+                                    <p><i class='fas fa-memory'></i> <strong>Memoria usada:</strong> {$metricas['memory']['used']}GB</p>
+                                    <p><i class='fas fa-user-astronaut'></i> <strong>Memoria libre:</strong> {$metricas['memory']['free']}GB</p>
+                                    <p><i class='fas fa-bolt'></i> <strong>Memoria cache:</strong> {$metricas['memory']['cached']}GB</p>
+                                    <p><i class='fas fa-share-alt'></i> <strong>Memoria compartida:</strong> {$metricas['memory']['shared']}GB</p>
+                                    <p><i class='fas fa-sd-card'></i> <strong>Memoria Total:</strong> {$metricas['memory']['total']}GB</p>
+                                    <p><i class='fas fa-tachometer-alt'></i> <strong>Memoria consumo:</strong> {$metricas['cpu']['usage']}%</p>
+                                </div>"
                             ]);
                             ?>
                         </div>
                     </div>
                     <!-- CPU usage -->
-                    <div class="row">
-                        <div class="col-xl-8 col-lg-7">
+                    <div class="row mb-4">
+                        <div class="col-xl-8 col-lg-3">
                             <?php
                             card([
-                                'header' => 'CPU usage <span class="badge badge-danger">Bad</span>',
+                                'header' => "CPU usage <span class='badge badge-{$metricas['cpu']['color']}'>{$metricas['cpu']['status']}</span>",
                                 'dropdown' => true,
                                 'dropdown_items' => [
                                     ['href' => "#query", 'name' => '<i class="fas fa-terminal"></i> Consola SQL'],
@@ -168,43 +164,18 @@
                             ]);
                             ?>
                         </div>
-                        <div class="col-xl-4 col-lg-7">
+                        <div class="col-xl-4 col-lg-3">
                             <?php
                             card([
-                                'header' => 'CPU usage <span class="badge badge-danger">Bad</span>',
-                                'body' => 'Some stuff there like button {days weeks months}. .. '
+                                'header' => "CPU usage <span class='badge badge-{$metricas['cpu']['color']}'>{$metricas['cpu']['status']}</span>",
+                                'body' => "<div>
+                                    <p><i class='fas fa-microchip'></i> <strong>CPU consumo:</strong> {$metricas['cpu']['usage']}%</p>
+                                    <p><i class='fas fa-project-diagram'></i> <strong>CPU cores:</strong> {$metricas['cpu']['cores']}</p>
+                                </div>"
                             ]);
                             ?>
                         </div>
                     </div>
-                    <!-- Temp -->
-                    <div class="row">
-                        <div class="col-xl-8 col-lg-7">
-                            <?php
-                            card([
-                                'header' => 'Temp <span class="badge badge-warning">meh</span>',
-                                'dropdown' => true,
-                                'dropdown_items' => [
-                                    ['href' => "#query", 'name' => '<i class="fas fa-terminal"></i> Consola SQL'],
-                                    ['href' => "#backup", 'name' => '<i class="fas fa-database"></i> Respaldar']
-                                ],
-                                'body' => '
-                                    <div class="chart-area">
-                                        <canvas id="myAreaChart"></canvas>
-                                    </div>'
-                            ]);
-                            ?>
-                        </div>
-                        <div class="col-xl-4 col-lg-7">
-                            <?php
-                            card([
-                                'header' => 'Temp <span class="badge badge-warning">Meh</span>',
-                                'body' => 'Some stuff there like button {days weeks months}. .. '
-                            ]);
-                            ?>
-                        </div>
-                    </div>
-
                 </div>
                 <!-- End of Main Content -->
 

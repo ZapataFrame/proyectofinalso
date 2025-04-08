@@ -15,7 +15,7 @@
 
     <!-- Nav Item - Terminal -->
     <li class="nav-item">
-        <a class="nav-link" href="terminal">
+        <a class="nav-link" href="<?= BASE_PATH . '/terminal' ?>">
             <i class="fas fa-fw fa-terminal"></i>
             <span>Terminal</span></a>
     </li>

@@ -14,3 +14,13 @@
 [2025-04-07 00:21:23]	[AUTH]	[LOG OUT]	[SUCCESS]	[SYSTEM]	[::1]	
 [2025-04-07 00:21:25]	[AUTH]	[LOG IN]	[SUCCESS]	[SYSTEM]	[::1]	
 [2025-04-07 00:22:46]	[AUTH]	[LOG OUT]	[SUCCESS]	[SYSTEM]	[::1]	
+[2025-04-07 00:23:30]	[AUTH]	[LOG IN]	[SUCCESS]	[SYSTEM]	[::1]	
+[2025-04-07 00:23:44]	[AUTH]	[LOG OUT]	[SUCCESS]	[SYSTEM]	[::1]	
+[2025-04-07 14:43:31]	[AUTH]	[LOG IN]	[SUCCESS]	[SYSTEM]	[::1]	
+[2025-04-07 14:43:37]	[SHELL]	[COMMAND]	[SUCCESS]	[SYSTEM]	[::1]	{"input":"ls","output":"App\nautoload.php\nConfig\ndatabase\ndocuments\nLib\nlogs\npublic\nreadme.md\nResources\nRoutes\nscripts\n"}
+[2025-04-07 14:43:37]	[SHELL]	[COMMAND]	[SUCCESS]	[SYSTEM]	[::1]	{"input":"pwd","output":"\/opt\/lampp\/htdocs\/proyectofinal\n"}
+[2025-04-07 14:50:58]	[AUTH]	[LOG OUT]	[SUCCESS]	[SYSTEM]	[::1]	
+[2025-04-07 14:51:06]	[AUTH]	[LOG IN]	[FAILURE]	[SYSTEM]	[::1]	{"username":"dsadsa","ip":"::1"}
+[2025-04-07 14:51:42]	[AUTH]	[LOG IN]	[SUCCESS]	[SYSTEM]	[::1]	
+[2025-04-07 14:52:09]	[SHELL]	[COMMAND]	[SUCCESS]	[SYSTEM]	[::1]	{"input":"ls","output":"App\nautoload.php\nConfig\ndatabase\ndocuments\nLib\nlogs\npublic\nreadme.md\nResources\nRoutes\nscripts\n"}
+[2025-04-07 14:52:18]	[SHELL]	[COMMAND]	[SUCCESS]	[SYSTEM]	[::1]	{"input":"sudo head readme.md","output":"\n"}

@@ -51,7 +51,7 @@ class SystemLogs extends Model
         // Preparar entrada de log
         $timestamp = date('Y-m-d H:i:s');
         $ipClient = $_SERVER['REMOTE_ADDR'] ?? 'CLI';
-        $username = $_SESSION['username'] ?? 'SYSTEM';
+        $username = $_SESSION['user']['username'] ?? 'SYSTEM';
         $context = !empty($context) ? json_encode($context) : '';
 
         // Formatear mensaje de log

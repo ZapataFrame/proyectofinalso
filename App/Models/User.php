@@ -83,7 +83,6 @@ class User extends Model
         return $result ?: null;
     }
 
-    // Getters
     public function getId(): int { return $this->id; }
     public function getUsername(): string { return $this->username; }
 }

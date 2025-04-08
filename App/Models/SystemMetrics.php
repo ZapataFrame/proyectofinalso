@@ -1,0 +1,129 @@
+<?php
+namespace App\Models;
+
+class SystemMetrics
+{
+
+    public function getMetrics()
+    {
+        $metrics = [
+            'memory' => $this->getMemoryMetrics(),
+            'cpu' => $this->getCpuMetrics(),
+            'disk' => $this->getDiskMetrics(),
+            'net' => $this->getConectionMetrics()
+        ];
+        return $metrics;
+    }
+    private function getMemoryMetrics()
+    {
+        // Linux MEM
+        $free = shell_exec('free');
+        $free = (string) trim($free);
+        $free_arr = explode("\n", $free);
+        $mem = explode(" ", $free_arr[1]);
+        $mem = array_filter($mem, function ($value) {
+            return ($value !== null && $value !== false && $value !== '');
+        }); // removes nulls from array
+        $mem = array_merge($mem); // puts arrays back to [0],[1],[2] after 
+        $memtotal = round($mem[1] / 1000000, 2);
+        $memused = round($mem[2] / 1000000, 2);
+        $memfree = round($mem[3] / 1000000, 2);
+        $memshared = round($mem[4] / 1000000, 2);
+        $memcached = round($mem[5] / 1000000, 2);
+        $memusage = round(($memused / $memtotal) * 100);
+
+        $color = $this->calculateColor($memusage);
+        $status = $this->calculateStatus($color);
+
+        return [
+            'total' => $memtotal,
+            'used' => $memused,
+            'free' => $memfree,
+            'shared' => $memshared,
+            'cached' => $memcached,
+            'usage' => $memusage,
+            'color' => $color,
+            'status' => $status
+        ];
+    }
+    private function getCpuMetrics()
+    {
+        $cpu_used = trim(shell_exec('top -bn1 | grep "Cpu(s)" | awk \'{print 100 - $8}\''));
+        $cpu_count = shell_exec('nproc');
+
+        $color = $this->calculateColor($cpu_used);
+        $status = $this->calculateStatus($color);
+
+        return [
+            'usage' => $cpu_used,
+            'cores' => $cpu_count,
+            'color' => $color,
+            'status' => $status
+        ];
+
+    }
+    private function getDiskMetrics()
+    {
+        $diskfree = round(disk_free_space(".") / 1000000000);
+        $disktotal = round(disk_total_space(".") / 1000000000);
+        $diskused = round($disktotal - $diskfree);
+        $diskusage = round($diskused / $disktotal * 100);
+
+        $color = $this->calculateColor($diskusage);
+        $status = $this->calculateStatus($color);
+
+        return [
+            'free' => $diskfree,
+            'total' => $disktotal,
+            'used' => $diskused,
+            'usage' => $diskusage,
+            'color' => $color,
+            'status' => $status
+        ];
+    }
+    private function getConectionMetrics()
+    {
+        // Linux Connections
+        $connections = `netstat -ntu | grep -E ':80 |443 ' | grep ESTABLISHED | grep -v LISTEN | awk '{print $5}' | cut -d: -f1 | sort | uniq -c | sort -rn | grep -v 127.0.0.1 | wc -l`;
+        $totalconnections = `netstat -ntu | grep -E ':80 |443 ' | grep -v LISTEN | awk '{print $5}' | cut -d: -f1 | sort | uniq -c | sort -rn | grep -v 127.0.0.1 | wc -l`;
+        return [
+            'count' => $connections,
+            'total' => $totalconnections
+        ];
+    }
+
+    /**
+     * Funcion para ver que nivel de salud esta actualmente
+     * @param string $usage usage .... porcentaje de uso
+     * @return string color de bootsrap
+     */
+    private function calculateColor($usage)
+    {
+        // transforma a float
+        $usage = (float) $usage;
+        return match (true) {
+            $usage >= 90 => 'danger',
+            $usage >= 80 => 'warning',
+            $usage >= 60 => 'info',
+            default => 'success',
+        };
+    }
+    private function calculateStatus($color)
+    {
+        if ($color == 'danger') {
+            return "Emergency";
+        }
+        if ($color == 'warning') {
+            return "Warning";
+        }
+
+        if ($color == 'info') {
+            return "Good";
+        }
+        if ($color == 'success') {
+            return "Excellent";
+        }
+    }
+}
+
+?>

@@ -1,6 +1,5 @@
 <?php
 namespace App\Controllers;
-use Exception;
 class Controller
 {
     public function view($route, $data = [])

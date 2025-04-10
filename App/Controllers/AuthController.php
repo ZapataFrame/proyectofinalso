@@ -16,7 +16,7 @@ class AuthController extends Controller
         $password = $this->post('password');
 
         if (is_null($username) || is_null($password)) {
-            $this->redirect('login?status=empty');
+            $this->redirect('/login?status=empty');
             return;
         }
 
@@ -31,7 +31,7 @@ class AuthController extends Controller
                 'username' => $username,
                 'ip' => $_SERVER['REMOTE_ADDR']
             ]);
-            $this->redirect('login?status=fail');
+            $this->redirect('/login?status=fail');
         }
     }
 

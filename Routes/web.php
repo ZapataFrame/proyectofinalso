@@ -1,5 +1,6 @@
 <?php
 use App\Controllers\Pages\ManualesController;
+use App\Models\SystemMetrics;
 use Lib\Route;
 use App\Controllers\AuthController;
 use App\Controllers\Pages\LogsController;
@@ -67,6 +68,13 @@ Route::get(
     '/soporte',
     [SoporteController::class, 'index']
 );
+// metodos get para fetch
+Route::get(
+    '/get-metrics',
+    [SystemMetrics::class, 'getMetricsJson']
+);
+
+// metodos post
 Route::post(
     '/exucute-command',
     function () {

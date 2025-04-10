@@ -14,6 +14,10 @@ class SystemMetrics
         ];
         return $metrics;
     }
+    public function getMetricsJson()
+    {
+        echo json_encode($this->getMetrics());
+    }
     private function getMemoryMetrics()
     {
         // Linux MEM
@@ -33,7 +37,7 @@ class SystemMetrics
         $memusage = round(($memused / $memtotal) * 100);
 
         $color = $this->calculateColor($memusage);
-        $status = $this->calculateStatus($color);
+        $status = $this->calculateStatus($memusage);
 
         return [
             'total' => $memtotal,
@@ -52,7 +56,7 @@ class SystemMetrics
         $cpu_count = shell_exec('nproc');
 
         $color = $this->calculateColor($cpu_used);
-        $status = $this->calculateStatus($color);
+        $status = $this->calculateStatus($cpu_used);
 
         return [
             'usage' => $cpu_used,
@@ -70,7 +74,7 @@ class SystemMetrics
         $diskusage = round($diskused / $disktotal * 100);
 
         $color = $this->calculateColor($diskusage);
-        $status = $this->calculateStatus($color);
+        $status = $this->calculateStatus($diskusage);
 
         return [
             'free' => $diskfree,
@@ -108,21 +112,15 @@ class SystemMetrics
             default => 'success',
         };
     }
-    private function calculateStatus($color)
+    private function calculateStatus($usage)
     {
-        if ($color == 'danger') {
-            return "Emergency";
-        }
-        if ($color == 'warning') {
-            return "Warning";
-        }
-
-        if ($color == 'info') {
-            return "Good";
-        }
-        if ($color == 'success') {
-            return "Excellent";
-        }
+        $usage = (float) $usage;
+        return match (true) {
+            $usage >= 90 => 'Emergency',
+            $usage >= 80 => 'Warning',
+            $usage >= 60 => 'Good',
+            default => 'Excellent',
+        };
     }
 }
 

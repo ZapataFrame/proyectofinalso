@@ -9,6 +9,9 @@
     <meta name="description" content="">
     <meta name="author" content="">
 
+    <!-- temporal para autorefrescar,obviamente no es optimo -->
+    <!-- <meta http-equiv="refresh" content="5" /> -->
+
     <title>Zapataframe - Monitoreo</title>
     <?php include(VIEWS_PATH . "/Templates/styles.php"); ?>
 
@@ -48,34 +51,45 @@
                         // Disco usado
                         small_card([
                             'title' => 'Disco',
-                            'value' => $metricas['disk']['usage'] . "%",
                             'show_progress' => true,
-                            'progress_value' => $metricas['disk']['usage'],
-                            'color' => $metricas['disk']['color'],
-                            'icon' => "fa-memory"
+                            'icon' => "fa-memory",
+                            // estos son para cargar el contenido dinamico
+                            'id_value' => 'disk_value',
+                            'id_color' => 'disk_color',
+                            'id_progress' => 'disk_progress',
                         ]);
 
                         // Memoria usada
                         small_card([
                             'title' => 'Memoria',
-                            'value' => $metricas['memory']['usage'] . "%",
                             'show_progress' => true,
-                            'progress_value' => $metricas['memory']['usage'],
-                            'color' => $metricas['memory']['color'],
-                            'icon' => 'fa-memory'
+                            'icon' => 'fa-memory',
+                            // estos son para cargar el contenido dinamico
+                            'id_value' => 'memory_value',
+                            'id_color' => 'memory_color',
+                            'id_progress' => 'memory_progress',
                         ]);
 
                         //Cpu usage
                         small_card([
                             'title' => 'CPU',
-                            'value' => $metricas['cpu']['usage'] . "%",
                             'show_progress' => true,
-                            'progress_value' => $metricas['cpu']['usage'],
-                            'color' => $metricas['cpu']['color'],
-                            'icon' => 'fa-microchip'
+                            'icon' => 'fa-microchip',
+                            // estos son para cargar el contenido dinamico
+                            'id_value' => 'cpu_value',
+                            'id_color' => 'cpu_color',
+                            'id_progress' => 'cpu_progress'
                         ]);
                         ?>
-
+                        <!-- boton para detener y reanudar actualizacion -->
+                        <div class="col-xl-3 col-lg-3 d-flex align-items-center justify-content-center mb-4">
+                            <button id="toggle-refresh" onclick="togleRefresh()" class="btn btn-danger btn-icon-split">
+                                <span class="icon text-white-50">
+                                    <i class="fas fa-pause"></i>
+                                </span>
+                                <span class="text">Pause monitoring</span>
+                            </button>
+                        </div>
                     </div>
                     <!-- Content Row -->
 
@@ -85,15 +99,10 @@
                         <div class="col-xl-8">
                             <?php
                             card([
-                                'header' => "Disk usage <span class='badge badge-{$metricas['disk']['color']}'>{$metricas['disk']['status']}</span>",
-                                'dropdown' => true,
-                                'dropdown_items' => [
-                                    ['href' => "#", 'name' => '<i class="fas fa-terminal"></i> Consola SQL'],
-                                    ['href' => "#", 'name' => '<i class="fas fa-database"></i> Respaldar']
-                                ],
+                                'header' => "Disk usage <span name='disk_badge' class='badge'>?</span>",
                                 'body' => '
                                     <div class="chart-area">
-                                        <canvas id="myAreaChart"></canvas>
+                                        <canvas id="diskChart"></canvas>
                                     </div>'
                             ]);
                             ?>
@@ -101,12 +110,12 @@
                         <div class="col-xl-4 ">
                             <?php
                             card([
-                                'header' => "Disk Usage <span class='badge badge-{$metricas['disk']['color']}'>{$metricas['disk']['status']}</span>",
+                                'header' => "Disk Usage <span name='disk_badge' class='badge'>?</span>",
                                 'body' => "<div>
-                                    <p><i class='fas fa-hdd'></i> <strong>Disco usada:</strong> {$metricas['disk']['used']}GB</p>
-                                    <p><i class='fas fa-sd-card'></i> <strong>Disco libre:</strong> {$metricas['disk']['free']}GB</p>
-                                    <p><i class='fas fa-database'></i> <strong>Disco Total:</strong> {$metricas['disk']['total']}GB</p>
-                                    <p><i class='fas fa-tachometer-alt'></i> <strong>Disco consumo:</strong> {$metricas['disk']['usage']}%</p>
+                                <p><i class='fas fa-hdd'></i> <strong>Disco usada:</strong> <span id='disk_used'>0</span>GB</p>
+                                <p><i class='fas fa-sd-card'></i> <strong>Disco libre:</strong> <span id='disk_free'>0</span>GB</p>
+                                <p><i class='fas fa-database'></i> <strong>Disco Total:</strong> <span id='disk_total'>0</span>GB</p>
+                                <p><i class='fas fa-tachometer-alt'></i> <strong>Disco consumo:</strong> <span id='disk_usage'>0</span>%</p>
                                 </div>"
                             ]);
                             ?>
@@ -117,15 +126,10 @@
                         <div class="col-xl-8 col-lg-3">
                             <?php
                             card([
-                                'header' => "Memory <span class='badge badge-{$metricas['memory']['color']}'>{$metricas['memory']['status']}</span>",
-                                'dropdown' => true,
-                                'dropdown_items' => [
-                                    ['href' => "#query", 'name' => '<i class="fas fa-terminal"></i> Consola SQL'],
-                                    ['href' => "#backup", 'name' => '<i class="fas fa-database"></i> Respaldar']
-                                ],
+                                'header' => "Memory <span name='memory_badge' class='badge'>?</span>",
                                 'body' => '
                                     <div class="chart-area">
-                                        <canvas id="myAreaChart"></canvas>
+                                        <canvas id="memoryChart"></canvas>
                                     </div>'
                             ]);
                             ?>
@@ -133,14 +137,14 @@
                         <div class="col-xl-4 col-lg-3">
                             <?php
                             card([
-                                'header' => "Memory <span class='badge badge-{$metricas['memory']['color']}'>{$metricas['memory']['status']}</span>",
+                                'header' => "Memory <span name='memory_badge' class='badge'>?</span>",
                                 'body' => "<div>
-                                    <p><i class='fas fa-memory'></i> <strong>Memoria usada:</strong> {$metricas['memory']['used']}GB</p>
-                                    <p><i class='fas fa-user-astronaut'></i> <strong>Memoria libre:</strong> {$metricas['memory']['free']}GB</p>
-                                    <p><i class='fas fa-bolt'></i> <strong>Memoria cache:</strong> {$metricas['memory']['cached']}GB</p>
-                                    <p><i class='fas fa-share-alt'></i> <strong>Memoria compartida:</strong> {$metricas['memory']['shared']}GB</p>
-                                    <p><i class='fas fa-sd-card'></i> <strong>Memoria Total:</strong> {$metricas['memory']['total']}GB</p>
-                                    <p><i class='fas fa-tachometer-alt'></i> <strong>Memoria consumo:</strong> {$metricas['cpu']['usage']}%</p>
+                                <p><i class='fas fa-memory'></i> <strong>Memoria usada:</strong> <span id='memory_used'>0</span>GB</p>
+                                <p><i class='fas fa-user-astronaut'></i> <strong>Memoria libre:</strong> <span id='memory_free'>0</span>GB</p>
+                                <p><i class='fas fa-bolt'></i> <strong>Memoria cache:</strong> <span id='memory_cached'>0</span>GB</p>
+                                <p><i class='fas fa-share-alt'></i> <strong>Memoria compartida:</strong> <span id='memory_shared'>0</span>GB</p>
+                                <p><i class='fas fa-sd-card'></i> <strong>Memoria Total:</strong> <span id='memory_total'>0</span>GB</p>
+                                <p><i class='fas fa-tachometer-alt'></i> <strong>Memoria consumo:</strong> <span id='memory_usage'>0</span>%</p>
                                 </div>"
                             ]);
                             ?>
@@ -151,15 +155,10 @@
                         <div class="col-xl-8 col-lg-3">
                             <?php
                             card([
-                                'header' => "CPU usage <span class='badge badge-{$metricas['cpu']['color']}'>{$metricas['cpu']['status']}</span>",
-                                'dropdown' => true,
-                                'dropdown_items' => [
-                                    ['href' => "#query", 'name' => '<i class="fas fa-terminal"></i> Consola SQL'],
-                                    ['href' => "#backup", 'name' => '<i class="fas fa-database"></i> Respaldar']
-                                ],
+                                'header' => "CPU usage <span name='cpu_badge' class='badge'>?</span>",
                                 'body' => '
                                     <div class="chart-area">
-                                        <canvas id="myAreaChart"></canvas>
+                                        <canvas id="cpuChart"></canvas>
                                     </div>'
                             ]);
                             ?>
@@ -167,10 +166,10 @@
                         <div class="col-xl-4 col-lg-3">
                             <?php
                             card([
-                                'header' => "CPU usage <span class='badge badge-{$metricas['cpu']['color']}'>{$metricas['cpu']['status']}</span>",
+                                'header' => "Cpu <span name='cpu_badge' class='badge'>?</span>",
                                 'body' => "<div>
-                                    <p><i class='fas fa-microchip'></i> <strong>CPU consumo:</strong> {$metricas['cpu']['usage']}%</p>
-                                    <p><i class='fas fa-project-diagram'></i> <strong>CPU cores:</strong> {$metricas['cpu']['cores']}</p>
+                                <p><i class='fas fa-microchip'></i> <strong>CPU consumo:</strong> <span id='cpu_usage'>0</span>%</p>
+                                <p><i class='fas fa-project-diagram'></i> <strong>CPU cores:</strong> <span id='cpu_cores'>0</span></p>
                                 </div>"
                             ]);
                             ?>
@@ -191,6 +190,13 @@
         include VIEWS_PATH . '/Templates/logout-modal.php';
         include VIEWS_PATH . '/Templates/scripts.php';
         ?>
+
+        <script>
+            var BASE_PATH = "<?= BASE_PATH ?>";
+        </script>
+
+        <script src="<?= BASE_PATH . '/js/charts/models/MetricsChart.js' ?>"></script>
+        <script src="<?= BASE_PATH . '/js/charts/monitoring.js' ?>"></script>
 
 </body>
 

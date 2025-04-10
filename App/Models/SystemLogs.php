@@ -1,13 +1,13 @@
 <?php
 namespace App\Models;
-use Config\Logs;
+use Config\LogsConfig;
 use Exception;
 
 class SystemLogs extends Model
 {
-    private $LOGS_PATH = Logs::ABSOLUTE_LOGS_PATH;
-    private $RETENTION_DAYS = Logs::RETENTION_DAYS;
-    private $FORMAT = Logs::FORMAT;
+    private $LOGS_PATH = LogsConfig::ABSOLUTE_LOGS_PATH;
+    private $RETENTION_DAYS = LogsConfig::RETENTION_DAYS;
+    private $FORMAT = LogsConfig::FORMAT;
     private $LOGFILE;
     protected $table = 'logs';
 

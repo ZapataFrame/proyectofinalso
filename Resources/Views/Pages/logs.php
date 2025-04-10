@@ -40,65 +40,112 @@
                         'button_color' => 'danger',
                         'button_icon' => 'fa-upload',
                     ]); ?>
-
-                    <!--Tabla de los datos obtenidos dele controller  -->
-                    <div class="card shadow mb-4">
-                        <div class="card-header py-3">
-                            <h6 class="m-0 font-weight-bold text-primary">Logs recientes</h6>
-                        </div>
-                        <div class="card-body">
-                            <div class="table-responsive">
-                                <div id="dataTable_wrapper" class="dataTables_wrapper dt-bootstrap4">
-                                    <div class="row">
-                                        <div class="col-sm-12 col-md-6">
-                                            <div class="dataTables_length" id="dataTable_length"><label>Show <select
-                                                        name="dataTable_length" aria-controls="dataTable"
-                                                        class="custom-select custom-select-sm form-control form-control-sm">
-                                                        <option value="10">10</option>
-                                                        <option value="25">25</option>
-                                                        <option value="50">50</option>
-                                                        <option value="100">100</option>
-                                                    </select> entries</label></div>
-                                        </div>
-                                        <div class="col-sm-12 col-md-6">
-                                            <div id="dataTable_filter" class="dataTables_filter"><label>Search:<input
-                                                        type="search" class="form-control form-control-sm"
-                                                        placeholder="" aria-controls="dataTable"></label></div>
-                                        </div>
+                    <div class="row">
+                        <!-- Tabla de logs -->
+                        <div class="card shadow mb-4 col-xl-9">
+                            <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                                <h5 class="m-2 font-weight-bold text-primary">Logs recientes</h5>
+                                <div class="d-flex">
+                                    <div class="dataTables_length mr-3">
+                                        <label class="m-0">Mostrar
+                                            <select name="dataTable_length" class="custom-select custom-select-sm">
+                                                <option value="10">10</option>
+                                                <option value="25">25</option>
+                                                <option value="50">50</option>
+                                                <option value="100">100</option>
+                                            </select>
+                                        </label>
                                     </div>
-                                    <div class="row">
-                                        <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
-                                            <thead>
+                                    <!-- quisiera agregar esto pero seria un extra . . . -->
+                                    <div class="dataTables_filter">
+                                        <label class="m-0">Buscar:
+                                            <input type="search" class="form-control form-control-sm ml-2"
+                                                placeholder="">
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body p-0">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-hover mb-0" id="dataTable" width="100%"
+                                        cellspacing="0">
+                                        <thead class="thead-light">
+                                            <tr>
+                                                <th class="text-nowrap">ID</th>
+                                                <th class="text-nowrap">Fecha</th>
+                                                <th>Tipo</th>
+                                                <th>Acción</th>
+                                                <th>Mensaje</th>
+                                                <th>Usuario</th>
+                                                <th>IP</th>
+                                                <th>Contexto</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <?php foreach ($LogsData as $log): ?>
                                                 <tr>
-                                                    <th>ID</th>
-                                                    <th>DATE</th>
-                                                    <th>TYPE</th>
-                                                    <th>ACTION</th>
-                                                    <th>MESSAGE</th>
-                                                    <th>USERNAME</th>
-                                                    <th>IP</th>
-                                                    <th>CONTEXT</th>
+                                                    <td class="text-center"><?= $log['id'] ?></td>
+                                                    <td class="text-nowrap"><?= $log['date'] ?>
+                                                    </td>
+                                                    <td><span class="badge badge-<?php
+                                                    switch ($log['type']) {
+                                                        case 'ERROR':
+                                                            echo 'danger';break;
+                                                        case 'SHELL':
+                                                            echo 'info';break;
+                                                        case 'AUTH':
+                                                            echo 'secondary';break;
+                                                    }
+                                                    ?>"><?= $log['type'] ?></span></td>
+                                                    <td><?= $log['action'] ?></td>
+                                                    <td class="text-truncate" style="max-width: 200px;"
+                                                        title="<?= $log['message'] ?>">
+                                                        <?= $log['message'] ?>
+                                                    </td>
+                                                    <td><?= $log['username'] ?></td>
+                                                    <td class="text-nowrap"><?= $log['ip'] ?></td>
+                                                    <td class="small text-muted">
+                                                        <div
+                                                            style="scrollbar-width:tiny; max-height: 80px; overflow-y: auto;">
+                                                            <?php
+                                                            $context = json_decode($log['context'], true);
+                                                            if ($context) {
+                                                                foreach ($context as $key => $value) {
+                                                                    echo '<div><strong>' . $key . ':</strong> ' . $value . '</div>';
+                                                                }
+                                                            } else {
+                                                                echo htmlspecialchars($log['context']);
+                                                            }
+                                                            ?>
+                                                        </div>
+                                                    </td>
                                                 </tr>
-                                            </thead>
-                                            <tbody>
-                                                <?php
-                                                foreach ($LogsData as $log) {
-                                                    echo "<tr>";
-                                                    echo "<td>" . ($log['id'] ?? '-') . "</td>";
-                                                    echo "<td>" . ($log['date'] ?? '-') . "</td>";
-                                                    echo "<td>" . ($log['type'] ?? '-') . "</td>";
-                                                    echo "<td>" . ($log['action'] ?? '-') . "</td>";
-                                                    echo "<td>" . ($log['message'] ?? '-') . "</td>";
-                                                    echo "<td>" . ($log['username'] ?? '-') . "</td>";
-                                                    echo "<td>" . ($log['ip'] ?? '-') . "</td>";
-                                                    echo "<td class=''>" . ($log['context'] ?? '-') . "</td>";
-                                                    echo "</tr>";
-                                                }
-                                                ?>
-                                            </tbody>
-                                        </table>
-                                    </div>
+                                            <?php endforeach; ?>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
 
+                        <!-- Archivos de los logs -->
+                        <div class="col-xl-3 pl-xl-3">
+                            <div class="card shadow mb-4 h-100">
+                                <div class="card-header py-3">
+                                    <h6 class="m-0 font-weight-bold text-primary">Archivos de logs</h6>
+                                </div>
+                                <div class="card-body p-2" style="">
+                                    <?php foreach ($archivos as $archivo): ?>
+                                        <!-- de momento esperar a ver si quiero descargarlo mostrarlo o q -->
+                                        <a href="<?= "#download" ?>" target=""
+                                            class="btn btn-secondary btn-icon-split btn-sm border mb-2 w-100">
+                                            <span class="icon text-white-50">
+                                                <i class="fas fa-file-alt"></i>
+                                            </span>
+                                            <span class="text w-100">
+                                                <?= basename($archivo) ?>
+                                            </span>
+                                        </a>
+                                    <?php endforeach; ?>
                                 </div>
                             </div>
                         </div>

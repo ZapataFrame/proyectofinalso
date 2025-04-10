@@ -16,9 +16,16 @@ class Route
     {
 
         $uri = $_SERVER['REQUEST_URI'];
+
+        $uri = str_replace(BASE_PATH, "", $uri);
         $uri = trim($uri, '/');
-        $uri = str_replace('proyectofinal', "", $uri);
+        $uri = "/$uri";
+
+        // ignorar los ? futuros   agarra nadamas lo primero antes del ?
+        $uri = explode('?', $uri)[0];
+
         $uri = ($uri == '') ? '/' : $uri;
+
         $method = $_SERVER['REQUEST_METHOD'];
 
         foreach (self::$routes[$method] as $route => $callback) {
@@ -26,6 +33,7 @@ class Route
 
 
             if ($route == $uri) {
+                // si no esta verificado... en la pagina web(puede interferir con otros proyectos alojados en el mismo el session)
                 if ($route != '/login' && !isset($_SESSION['auth'])) {
                     header("location: " . BASE_PATH . "/login");
                     exit;

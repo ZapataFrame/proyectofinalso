@@ -33,9 +33,8 @@
                     include VIEWS_PATH . '/Partials/page_heading.php';
                     page_heading([
                         'title' => 'Administración de Servicios',
-                        'subtitle' => 'Monitor y control de servicios críticos',
                         'show_button' => true,
-                        'button_text' => 'Nuevo Servicio',
+                        'button_text' => 'Add',
                         'button_icon' => 'fa-plus'
                     ]);
                     ?>
@@ -51,131 +50,6 @@
                         ?>
                     </div>
 
-                    <!-- Servicios Esenciales -->
-                    <div class="row">
-                        <?php
-                        include VIEWS_PATH . '/Partials/card.php';
-                        ?>
-                        <!-- Servicio 1: PhpMyAdmin (Mejorado) -->
-                        <div class="col-lg-6 mb-4">
-                            <?php
-                            card([
-                                'header' => 'PhpMyAdmin <span class="badge badge-success">Activo</span>',
-                                'dropdown' => true,
-                                'dropdown_header' => 'Administrar',
-                                'dropdown_items' => [
-                                    ['href' => "#start", 'name' => '<i class="fas fa-play text-success"></i> Iniciar'],
-                                    ['href' => "#restart", 'name' => '<i class="fas fa-redo text-primary"></i> Reiniciar'],
-                                    ['href' => "#stop", 'name' => '<i class="fas fa-stop text-danger"></i> Detener'],
-                                    ['href' => "#logs", 'name' => '<i class="fas fa-file-alt"></i> Ver logs']
-                                ],
-                                'body' => function () {
-                                    echo '<div class="service-details">
-                                <p><i class="fas fa-info-circle"></i> <strong>Versión:</strong> 5.2.1</p>
-                                <p><i class="fas fa-clock"></i> <strong>Uptime:</strong> 7d 12h</p>
-                                <p><i class="fas fa-link"></i> <strong>URL:</strong> <a href="http://localhost/phpmyadmin" target="_blank">/phpmyadmin</a></p>
-                              </div>
-                              <div class="mt-3">
-                                <canvas id="phpmyadminChart" height="80"></canvas>
-                              </div>';
-                                }
-                            ]);
-                            ?>
-                        </div>
-
-                        <!-- Servicio 2: MySQL Database -->
-                        <div class="col-lg-6 mb-4">
-                            <?php
-                            card([
-                                'header' => 'MySQL Server <span class="badge badge-success">Activo</span>',
-                                'dropdown' => true,
-                                'dropdown_items' => [
-                                    ['href' => "#query", 'name' => '<i class="fas fa-terminal"></i> Consola SQL'],
-                                    ['href' => "#backup", 'name' => '<i class="fas fa-database"></i> Respaldar']
-                                ],
-                                'body' => '<div class="service-metrics">
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="metric-box">
-                                            <h6>Conexiones</h6>
-                                            <h4 class="text-primary">42</h4>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="metric-box">
-                                            <h6>Consultas/s</h6>
-                                            <h4 class="text-info">128</h4>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="alert alert-warning mt-3">
-                                    <i class="fas fa-exclamation-circle"></i> <strong>Alerta:</strong> 3 consultas lentas
-                                </div>
-                             </div>'
-                            ]);
-                            ?>
-                        </div>
-
-                        <!-- Servicio 3: Apache Web Server -->
-                        <div class="col-lg-6 mb-4">
-                            <?php
-                            card([
-                                'header' => 'Apache HTTPD <span class="badge badge-warning">Inestable</span>',
-                                'color' => 'warning',
-                                'body' => function () {
-                                    echo '<div class="service-status">
-                                <div class="progress mb-3">
-                                    <div class="progress-bar bg-warning" style="width: 85%">85% RAM</div>
-                                </div>
-                                <p><i class="fas fa-history"></i> <strong>Último error:</strong> AH00048: child process 1234 did not exit</p>
-                                <button class="btn btn-sm btn-outline-warning">Ver detalles</button>
-                              </div>';
-                                }
-                            ]);
-                            ?>
-                        </div>
-
-                        <!-- Servicio 4: Node.js Microservice -->
-                        <div class="col-lg-6 mb-4">
-                            <?php
-                            card([
-                                'header' => 'API Gateway <span class="badge badge-danger">Caído</span>',
-                                'color' => 'danger',
-                                'body' => '<div class="text-center py-4">
-                                <i class="fas fa-power-off fa-3x text-danger mb-3"></i>
-                                <h5>Servicio no respondiendo</h5>
-                                <button class="btn btn-danger mt-2">
-                                    <i class="fas fa-bolt"></i> Reiniciar servicio
-                                </button>
-                              </div>'
-                            ]);
-                            ?>
-                        </div>
-                    </div>
-
-                    <!-- Sección de Servicios Adicionales -->
-                    <div class="row">
-                        <div class="col-12">
-                            <?php
-                            card([
-                                'header' => '<i class="fas fa-plus-circle"></i> Otros Servicios',
-                                'collapsible' => true,
-                                'body' => function () {
-                                    echo '<div class="row">
-                                <div class="col-md-3">
-                                    <div class="service-icon-box text-center">
-                                        <i class="fas fa-envelope fa-2x text-info"></i>
-                                        <h6>Postfix Mail</h6>
-                                        <span class="badge badge-success">Online</span>
-                                    </div>
-                                </div>
-                                <!-- Repetir para otros servicios -->
-                              </div>';
-                                }
-                            ]);
-                            ?>
-                        </div>
-                    </div>
                 </div>
                 <!-- End of Main Content -->
             </div>

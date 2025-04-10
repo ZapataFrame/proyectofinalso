@@ -9,8 +9,8 @@
 <script src="<?= BASE_PATH . '/js/sb-admin-2.min.js' ?>"></script>
 
 <!-- Page level plugins -->
-<script src="<?= BASE_PATH . 'vendor/chart.js/Chart.min.js' ?>"></script>
+<script src="<?= BASE_PATH . '/vendor/chart.js/Chart.min.js' ?>"></script>
 
 <!-- Page level custom scripts -->
-<script src="<?= BASE_PATH . 'js/demo/chart-area-demo.js' ?>"></script>
-<script src="<?= BASE_PATH . 'js/demo/chart-pie-demo.js' ?>"></script>
+<script src="<?= BASE_PATH . '/js/demo/chart-area-demo.js' ?>"></script>
+<script src="<?= BASE_PATH . '/js/demo/chart-pie-demo.js' ?>"></script>

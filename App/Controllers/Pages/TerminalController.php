@@ -18,9 +18,7 @@ class TerminalController extends Controller
     private $SCRIPTS_PATH = Paths::SCRIPTS_PATH;
     private $IS_SUDO_ALLOWED = Terminal::IS_SUDO_ALLOWED;
     
-// debo de agregar un verificador si esta autorizado el usuario para enviar post ...
-// porque sino cualquiera puede mandar... y no estaria chido que me hicieran un rm (ó﹏ò｡)
-// tambien se supone que deberia ser un modelo el que se encargue todo acerca del manejo de comandos y no un controlador
+// se supone que deberia ser un modelo para que no se vea tanto codigo aqui pero pues.... si ya funciona 
     public static function commandHandler()
     {
         $command = urldecode($_POST["command"]);

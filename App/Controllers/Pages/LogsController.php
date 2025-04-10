@@ -30,7 +30,7 @@ class LogsController extends Controller
     public function getLogsFile()
     {
         // debe de haber funciones de php mas optima que ejecutar algo
-        $archivos_text = shell_exec("ls /opt/lampp/htdocs/proyectofinal/logs/");
+        $archivos_text = shell_exec("ls " . LogsConfig::ABSOLUTE_LOGS_PATH);
         $archivos_text = trim($archivos_text);
         $archivos = explode("\n", $archivos_text);
         return $archivos;

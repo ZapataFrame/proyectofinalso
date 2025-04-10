@@ -5,6 +5,6 @@ class DatabaseConfig
     const HOST = 'localhost';
     const USERNAME = 'root';
     const PASSWORD = '';
-    const NAME = 'terminal_bd';
+    const NAME = 'proyectofinal_bd';
 }
 ?>

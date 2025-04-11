@@ -5,7 +5,7 @@
  *   - title (string) [requerido]: Main title
  *   - show_button (bool): if you want to show a button on the right
  *   - button_text (string): button text
- *   - button_link (string): url on click button
+ *   - button_onclick (string): funcion on click button
  *   - button_color (string): Button color bootstrap
  *   - button_icon (string): Button icon class for font awesome example 'fa-download'
  */
@@ -22,9 +22,9 @@ function page_heading(array $config)
     // Valores por defecto si es que no se escribe uno
     $defaults = [
         'show_button' => false,
-        'button_link' => '#',
         'button_color' => 'primary',
-        'button_icon' => ''
+        'button_icon' => '',
+        'button_onclick' => ''
     ];
 
     // el merge para fucionar los arreglos sobre escribe los valores por defecto
@@ -35,11 +35,11 @@ function page_heading(array $config)
     <div class="d-sm-flex align-items-center justify-content-between mb-4">
         <h1 class="h3 mb-0 text-gray-800"><?= htmlspecialchars($title) ?></h1>
         <?php if ($show_button) { ?>
-            <a href="<?= htmlspecialchars($button_link) ?>"
+            <button onClick="<?= $button_onclick ?>"
                 class="d-none d-sm-inline-block btn btn-sm btn-<?= $button_color ?> shadow-sm">
                 <i class="fas <?= $button_icon ?> fa-sm text-white-50"></i>
                 <?= htmlspecialchars($button_text) ?>
-            </a>
+            </button>
         <?php } ?>
     </div>
 <?php } ?>

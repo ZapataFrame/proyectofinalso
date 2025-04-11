@@ -1,0 +1,38 @@
+var END_POINT_UPLOAD_TO_REPO = `${BASE_PATH}/logs/upload-to-repo`;
+async function uploadToRepo() {
+  try {
+    const response = await fetch(END_POINT_UPLOAD_TO_REPO, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+    });
+    const res = await response.json();
+    if (res.success) {
+      alertSuccess(res.message + res.command + ' ' + res.status);
+    } else {
+      alertError(res.message);
+    }
+  } catch (error) {
+    console.log("el error es" + error);
+    alertError("Hubo un error, intente mas tarde");
+    return false;
+  }
+}
+function alertError($text) {
+  Swal.fire({
+    title: "Error!",
+    text: $text,
+    icon: "error",
+    confirmButtonText: "Ok",
+  });
+}
+
+function alertSuccess(text) {
+  Swal.fire({
+    title: "Success!",
+    text: text,
+    icon: "success",
+    confirmButtonText: "Ok",
+  });
+}

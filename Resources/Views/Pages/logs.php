@@ -39,6 +39,7 @@
                         'button_link' => '#upload-repo',
                         'button_color' => 'danger',
                         'button_icon' => 'fa-upload',
+                        'button_onclick' => 'uploadToRepo()'
                     ]); ?>
                     <div class="row">
                         <!-- Tabla de logs -->
@@ -90,11 +91,14 @@
                                                     <td><span class="badge badge-<?php
                                                     switch ($log['type']) {
                                                         case 'ERROR':
-                                                            echo 'danger';break;
+                                                            echo 'danger';
+                                                            break;
                                                         case 'SHELL':
-                                                            echo 'info';break;
+                                                            echo 'info';
+                                                            break;
                                                         case 'AUTH':
-                                                            echo 'secondary';break;
+                                                            echo 'secondary';
+                                                            break;
                                                     }
                                                     ?>"><?= $log['type'] ?></span></td>
                                                     <td><?= $log['action'] ?></td>
@@ -166,7 +170,12 @@
     include(VIEWS_PATH . "/Templates/logout-modal.php");
     include(VIEWS_PATH . "/Templates/scripts.php");
     ?>
-    <script src="cdn.datatables.net/2.2.2/js/dataTables.min.js"></script>
+
+    <script>
+        var BASE_PATH = " <?= BASE_PATH ?>"; 
+    </script>
+    <script src="<?= BASE_PATH . '/vendor/sweetalert2/sweetalert2.all.min.js' ?>"></script>
+    <script src="<?= BASE_PATH . '/js/logs/logs.js' ?>"></script>
 </body>
 
 </html>

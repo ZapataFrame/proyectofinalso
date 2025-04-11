@@ -139,9 +139,9 @@ abstract class Model
         return $result ?: null;
     }
 
-    public function where(string $column, $value)
+    public function where(string $column, $value, $orderColumn = 'id', $orderDirection = 'DESC', $limit=50)
     {
-        if (!$this->prepare("SELECT * FROM {$this->table} WHERE {$column} = ?")) {
+        if (!$this->prepare("SELECT * FROM {$this->table} WHERE {$column} = ? ORDER BY {$orderColumn} {$orderDirection} LIMIT {$limit}")) {
             return [];
         }
 

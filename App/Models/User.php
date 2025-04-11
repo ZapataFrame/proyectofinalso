@@ -16,7 +16,7 @@ class User extends Model
         $this->password = $password;
     }
 
-    public function validate(): bool
+    public function validate()
     {
         if (!$this->prepare("SELECT id FROM {$this->table} WHERE usuario = ? AND contraseña = ?")) {
             return false;
@@ -39,7 +39,7 @@ class User extends Model
         return false;
     }
 
-    public function create(): bool
+    public function create()
     {
         if (!$this->prepare("INSERT INTO {$this->table} (usuario, contraseña) VALUES (?, ?)")) {
             return false;
@@ -51,8 +51,19 @@ class User extends Model
         
         return $result;
     }
-
-    public function updatePassword(string $newPassword): bool
+    public function deleteById($id)
+    {
+        if (!$this->prepare("DELETE FROM {$this->table} where id = (?)")) {
+            return false;
+        }
+        
+        $this->bindParams("i", $id);
+        $result = $this->execute();
+        $this->closeStatement();
+        
+        return $result;
+    }
+    public function updatePassword(string $newPassword)
     {
         if (!$this->prepare("UPDATE {$this->table} SET contraseña = ? WHERE id = ?")) {
             return false;
@@ -65,7 +76,7 @@ class User extends Model
         return $result;
     }
 
-    public function findByUsername(string $username): ?array
+    public function findByUsername(string $username)
     {
         if (!$this->prepare("SELECT * FROM {$this->table} WHERE usuario = ?")) {
             return null;

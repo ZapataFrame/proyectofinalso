@@ -81,9 +81,25 @@ Route::post(
         TerminalController::commandHandler();
     }
 );
+// alomejor deberia de ser mas especifico con estas rutas
 Route::post(
     '/login',
     [AuthController::class, 'login']
+);
+
+Route::post(
+    '/register',
+    [AuthController::class, 'register']
+);
+
+Route::post(
+    '/delete',
+    [AuthController::class, 'delete']
+);
+
+Route::post(
+    '/logs/upload-to-repo',
+    [LogsController::class, 'uploadToRepo']
 );
 Route::dispatch();
 ?>

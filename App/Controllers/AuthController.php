@@ -3,6 +3,7 @@ namespace App\Controllers;
 
 use App\Models\SystemLogs;
 use App\Models\User;
+use Exception;
 class AuthController extends Controller
 {
     private $logs;
@@ -49,8 +50,50 @@ class AuthController extends Controller
 
     public function register()
     {
-    }
+        $username = urldecode($this->post('username'));
+        $password = urldecode($this->post('password'));
 
+        // creamos la instancia a la clase 
+        $user = new User($username, md5($password));
+
+        header('Content-Type: application/json');
+        // intenta crear el usuario
+        if (!$user->create()) {
+            $this->logs->logEvent('AUTH', 'REGISTER', "FAILURE", ['username' => $username]);
+            echo json_encode(['success' => false, 'message' => 'No se pudo registrar el usuario']);
+            return;
+        }
+
+        // crea el log 
+        $this->logs->logEvent('AUTH', 'REGISTER', "SUCCESS", ['username' => $username]);
+        echo json_encode(['success' => true, 'message' => 'Usuario registrado correctamente']);
+    }
+    public function delete()
+    {
+        try {
+            $id = urldecode($this->post('id'));
+
+            // creamos la instancia a la clase 
+            $user = new User();
+            header('Content-Type: application/json');
+            // intenta eliminar el usuario
+            if (!$user->deleteById($id)) {
+                $this->logs->logEvent('AUTH', 'DELETE', "FAILURE", ['id' => $id]);
+                echo json_encode(['success' => false, 'message' => 'No se pudo eliminar el usuario']);
+                return;
+            }
+
+            // crea el log 
+            $this->logs->logEvent('AUTH', 'DELETE', "SUCCESS", ['id' => $id]);
+            echo json_encode(['success' => true, 'message' => 'Usuario eliminado correctamente']);
+        } catch (Exception $e) {
+            // Respuesta de error
+            die(json_encode([
+                'success' => false,
+                'message' => $e->getMessage()
+            ]));
+        }
+    }
     public function logout()
     {
         $this->logs->logEvent('AUTH', 'LOG OUT', "SUCCESS");

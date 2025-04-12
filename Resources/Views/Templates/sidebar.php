@@ -55,7 +55,7 @@
             <div class="bg-white py-2 collapse-inner rounded">
                 <h6 class="collapse-header">Dashboard:</h6>
                 <a class="collapse-item" href="<?= BASE_PATH.'/monitoreo'?>">Monitoreo</a>
-                <a class="collapse-item" href="<?= BASE_PATH.'/logs'?>">Logs</a>
+                <a class="collapse-item" href="<?= BASE_PATH.'/view-logs'?>">Logs</a>
             </div>
         </div>
     </li>

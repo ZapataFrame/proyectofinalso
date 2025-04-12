@@ -9,7 +9,7 @@ async function uploadToRepo() {
     });
     const res = await response.json();
     if (res.success) {
-      alertSuccess(res.message + res.command + ' ' + res.status);
+      alertSuccess(res.message + res.command + " " + res.status);
     } else {
       alertError(res.message);
     }
@@ -35,4 +35,14 @@ function alertSuccess(text) {
     icon: "success",
     confirmButtonText: "Ok",
   });
+}
+
+async function filterLogs() {
+  var type_select = document.getElementById("type-select");
+  var lastest_select = document.getElementById("lastest-select");
+
+  var type = type_select.value;
+  var lastest = lastest_select.value;
+
+  location.replace(`?type=${type}&lastest=${lastest}`)
 }

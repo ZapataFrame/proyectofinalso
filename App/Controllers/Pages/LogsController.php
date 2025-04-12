@@ -20,11 +20,12 @@ class LogsController extends Controller
     public function index()
     {
         $archivos = $this->getLogsFile();
-        $filter = $this->get('filter') ?? NULL;
-        $limit = $this->get('limit') ?? '50';
+        $type = $this->get('type') ?? NULL;
+        $limit = $this->get('lastest') ?? '50';
+
         // SI hay filtro aplicarlo, si no no
-        if ($filter) {
-            $allLogs = $this->logs->where('type', $filter, 'id', 'DESC', '');
+        if ($type && $type != 'ALL') {
+            $allLogs = $this->logs->where('type', $type, 'id', 'DESC', $limit);
         } else {
             $allLogs = $this->logs->latest($limit, 'id', 'DESC');
         }
@@ -48,7 +49,7 @@ class LogsController extends Controller
     {
         header('Content-Type: application/json');
         try {
-            $command = Paths::SCRIPTS_PATH . "/push_logs.sh -d " . logsConfig::ABSOLUTE_LOGS_PATH . " -o";
+            $command = Paths::SCRIPTS_PATH . "/push_logs.sh -u zapata -d " . logsConfig::ABSOLUTE_LOGS_PATH . " -o";
             $status = shell_exec($command);
             echo json_encode(['success' => true, 'message' => 'Se realizo el push', 'command' => $command, 'status' => $status]);
         } catch (Exception $e) {

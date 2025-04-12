@@ -52,7 +52,15 @@ class SystemMetrics
     }
     private function getCpuMetrics()
     {
-        $cpu_used = trim(shell_exec('top -bn1 | grep "Cpu(s)" | awk \'{print 100 - $8}\''));
+        /**
+         * top - 13:37:32 up 15 days, 10:46,  2 users,  load average: 0.01, 0.06, 0.02
+         * Tasks: 108 total,   1 running, 107 sleeping,   0 stopped,   0 zombie
+         * %Cpu(s):  9.1 us,  0.0 sy,  0.0 ni, 90.9 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+         * MiB Mem :   1967.5 total,     98.0 free,    956.9 used,   1207.0 buff/cache     
+         * MiB Swap:      0.0 total,      0.0 free,      0.0 used.   1010.5 avail Mem  
+         * 
+         */
+        $cpu_used = trim(shell_exec("top -bn1 | grep 'Cpu(s)' | awk '{print 100 - $8}'"));
         $cpu_count = shell_exec('nproc');
 
         $color = $this->calculateColor($cpu_used);

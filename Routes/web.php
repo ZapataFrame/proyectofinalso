@@ -56,7 +56,7 @@ Route::get(
 );
 
 Route::get(
-    '/logs',
+    '/view-logs',
     [LogsController::class, 'index']
 );
 
@@ -98,7 +98,7 @@ Route::post(
 );
 
 Route::post(
-    '/logs/upload-to-repo',
+    '/view-logs/upload-to-repo',
     [LogsController::class, 'uploadToRepo']
 );
 Route::dispatch();

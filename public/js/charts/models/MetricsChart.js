@@ -2,7 +2,7 @@
 Chart.defaults.global.defaultFontFamily = 'Nunito, -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
 Chart.defaults.global.defaultFontColor = "#858796";
 
-// Formateador de números (mejorado)
+//Configuguracion predeterminada del sb-admin
 function number_format(number, decimals = 2, dec_point = ".", thousands_sep = ",") {
   number = parseFloat(number);
   if (isNaN(number)) return '0.00';
@@ -13,8 +13,8 @@ function number_format(number, decimals = 2, dec_point = ".", thousands_sep = ",
   return parts.join(dec_point);
 }
 
-// Configuracion predeterminada de la plantilla
-const chartConfig = {
+// Configuracion predeterminada del sb-admin
+const Config = {
   type: "line",
   options: {
     maintainAspectRatio: false,
@@ -79,18 +79,20 @@ class MetricsChart {
       this.data = {
         labels: [],
         datasets: [{
-          label: `${metricName} Usage`,
-          lineTension: 0.1,
+          label: `${metricName}`,
+          lineTension: 0,
           backgroundColor: "rgba(78, 115, 223, 0.05)",
           borderColor: "rgba(78, 115, 223, 1)",
-          pointRadius: 3,
+          pointRadius: 4,
           pointBackgroundColor: "rgba(78, 115, 223, 1)",
           pointBorderColor: "rgba(78, 115, 223, 1)",
           pointHoverRadius: 3,
           pointHoverBackgroundColor: "rgba(78, 115, 223, 1)",
-          pointHoverBorderColor: "rgba(78, 115, 223, 1)",
+          pointHoverBorderColor: "rgba(78, 115, 223, 0.2)",
           pointHitRadius: 10,
           pointBorderWidth: 2,
+          fill: true,
+          backgroundColor: 'rgba(78, 115, 223, 0.4)',
           data: []
         }]
       };
@@ -99,21 +101,21 @@ class MetricsChart {
   
     initialize() {
       this.chart = new Chart(this.ctx, {
-        ...chartConfig,
+        ...Config,
         data: this.data
       });
     }
   
-    updateChart(newDataPoint) {
-      const now = new Date();
-      const timeLabel = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    updateChart(newData) {
+      const now = new Date(); //para mostrar 2 digitos de minutos y 2 de segundos
+      const timeLabel = now.toLocaleTimeString([], { minute: '2-digit', second: '2-digit' });
       
-      // agregar el nuevo valor a la pagina
+      // agregar el nuevo valor a la grafica
       this.data.labels.push(timeLabel);
-      this.data.datasets[0].data.push(newDataPoint);
+      this.data.datasets[0].data.push(newData);
       
-      // si tiene mas de 30 soltar el mas antiguo
-      if (this.data.labels.length > 30) {
+      // si tiene mas de 15 soltar el mas antiguo
+      if (this.data.labels.length > 15) {
         this.data.labels.shift();
         this.data.datasets[0].data.shift();
       }

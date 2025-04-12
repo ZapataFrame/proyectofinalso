@@ -48,8 +48,16 @@
                                 <h5 class="m-2 font-weight-bold text-primary">Logs recientes</h5>
                                 <div class="d-flex">
                                     <div class="dataTables_length mr-3">
-                                        <label class="m-0">Mostrar
-                                            <select name="dataTable_length" class="custom-select custom-select-sm">
+                                        <label class="m-0">Tipo:
+                                            <select id="type-select" class="custom-select custom-select-sm">
+                                                <option value="ALL">ALL</option>
+                                                <option value="AUTH">AUTH</option>
+                                                <option value="SHELL">SHELL</option>
+                                                <option value="ERROR">ERROR</option>
+                                            </select>
+                                        </label>
+                                        <label class="m-0">Ultimos:
+                                            <select id="lastest-select" class="custom-select custom-select-sm">
                                                 <option value="10">10</option>
                                                 <option value="25">25</option>
                                                 <option value="50">50</option>
@@ -57,13 +65,22 @@
                                             </select>
                                         </label>
                                     </div>
+                                    <div class="d-flex align-items-center justify-content-center mt-3">
+                                        <button id="toggle-filter" onclick="filterLogs()"
+                                            class="btn btn-primary btn-icon-split">
+                                            <span class="icon text-white-50">
+                                                <i class="fas fa-filter"></i>
+                                            </span>
+                                            <span class="text">Filtrar</span>
+                                        </button>
+                                    </div>
                                     <!-- quisiera agregar esto pero seria un extra . . . -->
-                                    <div class="dataTables_filter">
+                                    <!-- <div class="dataTables_filter">
                                         <label class="m-0">Buscar:
                                             <input type="search" class="form-control form-control-sm ml-2"
                                                 placeholder="">
                                         </label>
-                                    </div>
+                                    </div> -->
                                 </div>
                             </div>
                             <div class="card-body p-0">

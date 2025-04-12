@@ -38,80 +38,158 @@
 
                     <?php include VIEWS_PATH . '/Partials/card.php' ?>
                     <?php include VIEWS_PATH . '/Partials/small_card.php'; ?>
-                    <!-- Status -->
+
                     <div class="row mb-4">
                         <?php
-                        small_card(['title' => 'Servicios Activos', 'value' => '8', 'color' => 'success', 'icon' => 'fa-server', 'trend' => 'up']);
-                        small_card(['title' => 'En Advertencia', 'value' => '2', 'color' => 'warning', 'icon' => 'fa-exclamation-triangle']);
-                        small_card(['title' => 'Servicios Caídos', 'value' => '1', 'color' => 'danger', 'icon' => 'fa-power-off']);
-                        small_card(['title' => 'Uso de CPU', 'value' => '68%', 'color' => 'info', 'icon' => 'fa-microchip', 'show_progress' => true, 'progress_value' => 68]);
+                        small_card([
+                            'title' => 'Servicios Totales',
+                            'value' => "{$servicios['stats']['total']}",
+                            'color' => 'primary',
+                            'icon' => 'fa-server',
+                            'trend' => 'up'
+                        ]);
+
+                        small_card([
+                            'title' => 'Servicios Activos',
+                            'value' => "{$servicios['stats']['active']}",
+                            'color' => 'success',
+                            'icon' => 'fa-check-circle'  // Icono de verificación para activos
+                        ]);
+
+                        small_card([
+                            'title' => 'Servicios Inactivos',
+                            'value' => "{$servicios['stats']['inactive']}",
+                            'color' => 'danger',
+                            'icon' => 'fa-times-circle'  // Icono de "X" para inactivos
+                        ]);
+
+                        small_card([
+                            'title' => 'Memoria Consumida',
+                            'value' => round($servicios['stats']['memory'], 2) . " MB",
+                            'color' => 'info',
+                            'icon' => 'fa-memory'  // Icono específico de memoria
+                        ]);
                         ?>
                     </div>
-                    <div class="row">
+                    <div class="row mb-4">
+                        <!-- Apache2 -->
                         <div class="col-xl-4 col-lg-3">
                             <?php
                             card([
-                                'header' => "<i class='fas fa-server'></i> Apache2",
+                                'header' => '<i class="fas fa-server"></i> Apache2 <span class="badge badge-' . $servicios['apache2']['color'] . '">' . $servicios['apache2']['status'] . '</span>',
                                 'dropdown' => true,
                                 'dropdown_header' => 'Acciones',
                                 'dropdown_items' => [
                                     ['name' => '<i class="fas fa-power-off"></i> Iniciar', 'onclick' => 'controlServicio("apache2", "start")'],
                                     ['name' => '<i class="fas fa-stop"></i> Detener', 'onclick' => 'controlServicio("apache2", "stop")'],
                                     ['name' => '<i class="fas fa-sync-alt"></i> Reiniciar', 'onclick' => 'controlServicio("apache2", "restart")'],
-                                    ['name' => '<i class="fas fa-redo"></i> Recargar', 'onclick' => 'controlServicio("apache2", "reload")'],
+                                    ['name' => '<i class="fas fa-redo"></i> Recargar', 'onclick' => 'controlServicio("apache2", "reload")']
                                 ],
-                                'body' => "
-                                    <div class='service-stats'>
-                                        <p><i class='fas fa-info-circle'></i> <strong>Estado:</strong> <span id='apache2_status' class='badge badge-{$servicios['apache2']['color']}'>{$servicios['apache2']['status']}</span></p>
-                                        <p><i class='fas fa-code-branch'></i> <strong>Versión:</strong> <span id='apache2_version'>{$servicios['apache2']['version']}</span></p>
-                                        <p><i class='fas fa-clock'></i> <strong>Uptime:</strong> <span id='apache2_uptime'>2 días 5h</span></p>
-                                        <p><i class='fas fa-memory'></i> <strong>RAM:</strong> <span id='apache2_ram'>120 MB</span></p>
-                                    </div>"
+                                'body' => '
+                <div class="service-stats">
+                    <p><i class="fas fa-tasks"></i> <strong>Status:</strong> ' . $servicios['apache2']['status_detail'] . '</p>
+                    <p><i class="fas fa-info-circle"></i> <strong>Descripción:</strong> ' . $servicios['apache2']['description'] . '</p>
+                    <p><i class="fas fa-clock"></i> <strong>Uptime:</strong> ' . $servicios['apache2']['uptime'] . '</p>
+                    <p><i class="fas fa-memory"></i> <strong>RAM:</strong> ' . $servicios['apache2']['memory'] . ' MB</p>
+                </div>'
                             ]);
                             ?>
                         </div>
+
+                        <!-- MySQL -->
                         <div class="col-xl-4 col-lg-3">
                             <?php
                             card([
-                                'header' => "<i class='fas fa-database'></i> MySQL",
+                                'header' => '<i class="fas fa-database"></i> MySQL <span class="badge badge-' . $servicios['mysql']['color'] . '">' . $servicios['mysql']['status'] . '</span>',
                                 'dropdown' => true,
                                 'dropdown_header' => 'Acciones',
                                 'dropdown_items' => [
                                     ['name' => '<i class="fas fa-power-off"></i> Iniciar', 'onclick' => 'controlServicio("mysql", "start")'],
                                     ['name' => '<i class="fas fa-stop"></i> Detener', 'onclick' => 'controlServicio("mysql", "stop")'],
-                                    ['name' => '<i class="fas fa-sync-alt"></i> Reiniciar', 'onclick' => 'controlServicio("mysql", "restart")'],
+                                    ['name' => '<i class="fas fa-sync-alt"></i> Reiniciar', 'onclick' => 'controlServicio("mysql", "restart")']
                                 ],
-                                'body' => "
-                                    <div class='service-stats'>
-                                        <p><i class='fas fa-info-circle'></i> <strong>Estado:</strong> <span id='mysql_status' class='badge badge-{$servicios['mysql']['color']}'>{$servicios['mysql']['status']}</span></p>
-                                        <p><i class='fas fa-code-branch'></i> <strong>Versión:</strong> <span id='mysql_version'>MySQL 8.0.30</span></p>
-                                        <p><i class='fas fa-clock'></i> <strong>Uptime:</strong> <span id='mysql_uptime'>7 días 12h</span></p>
-                                        <p><i class='fas fa-plug'></i> <strong>Conexiones:</strong> <span id='mysql_connections'>24 activas</span></p>
-                                    </div>"
+                                'body' => '
+                <div class="service-stats">
+                    <p><i class="fas fa-tasks"></i> <strong>Status:</strong> ' . $servicios['mysql']['status_detail'] . '</p>
+                    <p><i class="fas fa-info-circle"></i> <strong>Descripción:</strong> ' . $servicios['mysql']['description'] . '</p>
+                    <p><i class="fas fa-clock"></i> <strong>Uptime:</strong> ' . $servicios['mysql']['uptime'] . '</p>
+                    <p><i class="fas fa-memory"></i> <strong>RAM:</strong> ' . $servicios['mysql']['memory'] . ' MB</p>
+                </div>'
                             ]);
                             ?>
                         </div>
+
+                        <!-- FTP -->
                         <div class="col-xl-4 col-lg-3">
                             <?php
                             card([
-                                'header' => "<i class='fas fa-file'></i> FTP",
+                                'header' => '<i class="fas fa-file-upload"></i> FTP <span class="badge badge-' . $servicios['ftp']['color'] . '">' . $servicios['ftp']['status'] . '</span>',
                                 'dropdown' => true,
                                 'dropdown_header' => 'Acciones',
                                 'dropdown_items' => [
-                                    ['name' => '<i class="fas fa-power-off"></i> Iniciar', 'onclick' => 'controlServicio("ftp", "start")'],
-                                    ['name' => '<i class="fas fa-stop"></i> Detener', 'onclick' => 'controlServicio("ftp", "stop")'],
+                                    ['name' => '<i class="fas fa-power-off"></i> Iniciar', 'onclick' => 'controlServicio("vsftpd", "start")'],
+                                    ['name' => '<i class="fas fa-stop"></i> Detener', 'onclick' => 'controlServicio("vsftpd", "stop")'],
+                                    ['name' => '<i class="fas fa-sync-alt"></i> Reiniciar', 'onclick' => 'controlServicio("vsftpd", "restart")']
                                 ],
-                                'body' => "
-                                    <div class='service-stats'>
-                                        <p><i class='fas fa-info-circle'></i> <strong>Estado:</strong> <span id='ftp_status' class='badge badge-{$servicios['ftp']['color']}'>{$servicios['ftp']['status']}</span></p>
-                                        <p><i class='fas fa-code-branch'></i> <strong>Versión:</strong> <span id='ftp_version'>MySQL 8.0.30</span></p>
-                                        <p><i class='fas fa-clock'></i> <strong>Uptime:</strong> <span id='ftp_uptime'>7 días 12h</span></p>
-                                    </div>"
+                                'body' => '
+                <div class="service-stats">
+                    <p><i class="fas fa-tasks"></i> <strong>Status:</strong> ' . $servicios['ftp']['status_detail'] . '</p>
+                    <p><i class="fas fa-info-circle"></i> <strong>Descripción:</strong> ' . $servicios['ftp']['description'] . '</p>
+                    <p><i class="fas fa-clock"></i> <strong>Uptime:</strong> ' . $servicios['ftp']['uptime'] . '</p>
+                    <p><i class="fas fa-memory"></i> <strong>RAM:</strong> ' . $servicios['ftp']['memory'] . ' MB</p>
+                </div>'
                             ]);
                             ?>
                         </div>
                     </div>
 
+                    <div class="row">
+                        <!-- SSH -->
+                        <div class="col-xl-4 col-lg-3">
+                            <?php
+                            card([
+                                'header' => '<i class="fas fa-lock"></i> SSH <span class="badge badge-' . $servicios['ssh']['color'] . '">' . $servicios['ssh']['status'] . '</span>',
+                                'dropdown' => true,
+                                'dropdown_header' => 'Acciones',
+                                'dropdown_items' => [
+                                    ['name' => '<i class="fas fa-power-off"></i> Iniciar', 'onclick' => 'controlServicio("ssh", "start")'],
+                                    ['name' => '<i class="fas fa-stop"></i> Detener', 'onclick' => 'controlServicio("ssh", "stop")'],
+                                    ['name' => '<i class="fas fa-sync-alt"></i> Reiniciar', 'onclick' => 'controlServicio("ssh", "restart")']
+                                ],
+                                'body' => '
+                <div class="service-stats">
+                    <p><i class="fas fa-tasks"></i> <strong>Status:</strong> ' . $servicios['ssh']['status_detail'] . '</p>
+                    <p><i class="fas fa-info-circle"></i> <strong>Descripción:</strong> ' . $servicios['ssh']['description'] . '</p>
+                    <p><i class="fas fa-clock"></i> <strong>Uptime:</strong> ' . $servicios['ssh']['uptime'] . '</p>
+                    <p><i class="fas fa-memory"></i> <strong>RAM:</strong> ' . $servicios['ssh']['memory'] . ' MB</p>
+                </div>'
+                            ]);
+                            ?>
+                        </div>
+
+                        <!-- Cron -->
+                        <div class="col-xl-4 col-lg-3">
+                            <?php
+                            card([
+                                'header' => '<i class="fas fa-clock"></i> Cron <span class="badge badge-' . $servicios['cron']['color'] . '">' . $servicios['cron']['status'] . '</span>',
+                                'dropdown' => true,
+                                'dropdown_header' => 'Acciones',
+                                'dropdown_items' => [
+                                    ['name' => '<i class="fas fa-power-off"></i> Iniciar', 'onclick' => 'controlServicio("cron", "start")'],
+                                    ['name' => '<i class="fas fa-stop"></i> Detener', 'onclick' => 'controlServicio("cron", "stop")'],
+                                    ['name' => '<i class="fas fa-sync-alt"></i> Reiniciar', 'onclick' => 'controlServicio("cron", "restart")']
+                                ],
+                                'body' => '
+                <div class="service-stats">
+                    <p><i class="fas fa-tasks"></i> <strong>Status:</strong> ' . $servicios['cron']['status_detail'] . '</p>
+                    <p><i class="fas fa-info-circle"></i> <strong>Descripción:</strong> ' . $servicios['cron']['description'] . '</p>
+                    <p><i class="fas fa-clock"></i> <strong>Uptime:</strong> ' . $servicios['cron']['uptime'] . '</p>
+                    <p><i class="fas fa-memory"></i> <strong>RAM:</strong> ' . $servicios['cron']['memory'] . ' MB</p>
+                </div>'
+                            ]);
+                            ?>
+                        </div>
+                    </div>
                 </div>
                 <!-- End of Main Content -->
             </div>
@@ -128,6 +206,12 @@
     include VIEWS_PATH . "/Templates/logout-modal.php";
     include VIEWS_PATH . "/Templates/scripts.php";
     ?>
+
+    <script>
+        var BASE_PATH = " <?= BASE_PATH ?>"; 
+    </script>
+    <script src="<?= BASE_PATH . '/vendor/sweetalert2/sweetalert2.all.min.js' ?>"></script>
+    <script src="<?= BASE_PATH . '/js/servicios/servicios.js' ?>"></script>
 
 </body>
 

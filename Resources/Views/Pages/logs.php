@@ -50,10 +50,11 @@
                                     <div class="dataTables_length mr-3">
                                         <label class="m-0">Tipo:
                                             <select id="type-select" class="custom-select custom-select-sm">
-                                                <option value="ALL">ALL</option>
-                                                <option value="AUTH">AUTH</option>
-                                                <option value="SHELL">SHELL</option>
-                                                <option value="ERROR">ERROR</option>
+                                                <option value="ALL">Todos</option>
+                                                <option value="AUTH">Autentificacion</option>
+                                                <option value="SHELL">Consola</option>
+                                                <option value="SERVICE">Servicios</option>
+                                                <option value="ERROR">Errores</option>
                                             </select>
                                         </label>
                                         <label class="m-0">Ultimos:
@@ -115,6 +116,12 @@
                                                             break;
                                                         case 'AUTH':
                                                             echo 'secondary';
+                                                            break;
+                                                        case 'SERVICE':
+                                                            echo 'warning';
+                                                            break;
+                                                        default:
+                                                            echo 'primary';
                                                             break;
                                                     }
                                                     ?>"><?= $log['type'] ?></span></td>

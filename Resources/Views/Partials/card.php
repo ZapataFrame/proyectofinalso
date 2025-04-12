@@ -37,7 +37,7 @@ function card(array $config)
                     <div class="dropdown-menu dropdown-menu-right shadow animated--fade-in">
                         <div class="dropdown-header"><?= $dropdown_header ?></div>
                         <?php foreach ($dropdown_items as $item) { ?>
-                            <button class="dropdown-item" onClick="<?= $item['onclick'] ?>">
+                            <button class="dropdown-item" onClick='<?= $item['onclick'] ?>'>
                                 <?= $item['name'] ?>
                             </button>
                         <?php }?>

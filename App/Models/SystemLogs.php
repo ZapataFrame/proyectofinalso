@@ -54,11 +54,16 @@ class SystemLogs extends Model
         $username = $_SESSION['user']['username'] ?? 'SYSTEM';
         $context = !empty($context) ? json_encode($context) : '';
 
+
+        $type = strtoupper($type);
+        $action = strtoupper($action);
+        $message = strtoupper($message);
+
         // Formatear mensaje de log
         $line = sprintf(
             $this->FORMAT,
             $timestamp,
-            strtoupper($type),
+            $type,
             $action,
             $message,
             $username,

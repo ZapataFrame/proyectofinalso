@@ -106,5 +106,9 @@ Route::post(
     '/view-logs/upload-to-repo',
     [LogsController::class, 'uploadToRepo']
 );
+Route::post(
+    '/servicios/control',
+    [ServiciosController::class, 'controlarServicio']
+);
 Route::dispatch();
 ?>

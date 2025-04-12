@@ -6,7 +6,7 @@
  *   - body: string|callable - Contenido principal
  *   - dropdown: bool - Mostrar menú dropdown (default: false)
  *   - dropdown_header: string - Título del dropdown
- *   - dropdown_items: array - Items del dropdown [['href'=>'...', 'name'=>'...']]
+ *   - dropdown_items: array - Items del dropdown [['onclick'=>'...', 'name'=>'...']]
  */
 function card(array $config)
 {
@@ -37,9 +37,9 @@ function card(array $config)
                     <div class="dropdown-menu dropdown-menu-right shadow animated--fade-in">
                         <div class="dropdown-header"><?= $dropdown_header ?></div>
                         <?php foreach ($dropdown_items as $item) { ?>
-                            <a class="dropdown-item" href="<?= $item['href'] ?>">
+                            <button class="dropdown-item" onClick="<?= $item['onclick'] ?>">
                                 <?= $item['name'] ?>
-                            </a>
+                            </button>
                         <?php }?>
                     </div>
                 </div>

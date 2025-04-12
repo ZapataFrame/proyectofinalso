@@ -1,6 +1,7 @@
 <?php
 use App\Controllers\Pages\ManualesController;
 use App\Models\SystemMetrics;
+use App\Models\SystemServices;
 use Lib\Route;
 use App\Controllers\AuthController;
 use App\Controllers\Pages\LogsController;
@@ -72,6 +73,10 @@ Route::get(
 Route::get(
     '/get-metrics',
     [SystemMetrics::class, 'getMetricsJson']
+);
+Route::get(
+    '/get-services',
+    [SystemServices::class, 'getServicesJson']
 );
 
 // metodos post

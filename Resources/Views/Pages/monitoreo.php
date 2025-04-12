@@ -52,7 +52,7 @@
                         small_card([
                             'title' => 'Disco',
                             'show_progress' => true,
-                            'icon' => "fa-memory",
+                            'icon' => "fa-hdd",
                             // estos son para cargar el contenido dinamico
                             'id_value' => 'disk_value',
                             'id_color' => 'disk_color',

@@ -60,7 +60,15 @@ class SystemMetrics
          * MiB Swap:      0.0 total,      0.0 free,      0.0 used.   1010.5 avail Mem  
          * 
          */
-        $cpu_used = trim(shell_exec("top -bn1 | grep 'Cpu(s)' | awk '{print 100 - $8}'"));
+        
+         //mas preciso pero mas lento evita que se redonde a 0
+        //$cpu_used = trim(shell_exec("top -bn2 | grep '%Cpu' | tail -1 | awk '{print $2}'"));
+
+        // otra buena opcion pero sin decimales
+        $cpu_used = trim(shell_exec("vmstat 1 1 | tail -1 | awk '{print 100 - $15}'"));
+        
+        //$cpu_used = trim(shell_exec("top -bn1 | grep 'Cpu(s)' | awk '{print $2}'"));
+        
         $cpu_count = shell_exec('nproc');
 
         $color = $this->calculateColor($cpu_used);

@@ -1,6 +1,8 @@
 <?php
+use App\Controllers\Notifications;
 use App\Controllers\Pages\ManualesController;
 use App\Models\SystemMetrics;
+use App\Models\SystemNotifications;
 use App\Models\SystemServices;
 use Lib\Route;
 use App\Controllers\AuthController;
@@ -69,6 +71,8 @@ Route::get(
     '/soporte',
     [SoporteController::class, 'index']
 );
+
+
 // metodos get para fetch
 Route::get(
     '/get-metrics',
@@ -77,6 +81,10 @@ Route::get(
 Route::get(
     '/get-services',
     [SystemServices::class, 'getServicesJson']
+);
+Route::get(
+    '/get-notifications',
+    [Notifications::class, 'getNotifications']
 );
 
 // metodos post
@@ -101,7 +109,6 @@ Route::post(
     '/delete',
     [AuthController::class, 'delete']
 );
-
 Route::post(
     '/view-logs/upload-to-repo',
     [LogsController::class, 'uploadToRepo']
@@ -109,6 +116,11 @@ Route::post(
 Route::post(
     '/servicios/control',
     [ServiciosController::class, 'controlarServicio']
+);
+
+Route::post(
+    '/notifications/markasread',
+    [Notifications::class, 'markAsRead']
 );
 Route::dispatch();
 ?>

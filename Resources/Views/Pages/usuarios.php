@@ -109,15 +109,13 @@
     </div>
     <!-- End of Page Wrapper -->
 
+
+
     <?php
     include(VIEWS_PATH . "/Templates/scroll-to-top.php");
     include(VIEWS_PATH . "/Templates/logout-modal.php");
     include(VIEWS_PATH . "/Templates/scripts.php");
     ?>
-
-    <script>
-        var BASE_PATH = " <?= BASE_PATH ?>"; 
-    </script>
     <script src="<?= BASE_PATH . '/vendor/sweetalert2/sweetalert2.all.min.js' ?>"></script>
     <script src="<?= BASE_PATH . '/js/usuarios/usuarios.js' ?>"></script>
 </body>

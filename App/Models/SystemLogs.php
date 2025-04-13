@@ -2,12 +2,15 @@
 namespace App\Models;
 use Config\LogsConfig;
 use Exception;
+use App\Models\SystemNotifications;
 
 class SystemLogs extends Model
 {
     private $LOGS_PATH = LogsConfig::ABSOLUTE_LOGS_PATH;
     private $RETENTION_DAYS = LogsConfig::RETENTION_DAYS;
     private $FORMAT = LogsConfig::FORMAT;
+
+    private $SystemNotifications;
     private $LOGFILE;
     protected $table = 'logs';
 
@@ -18,6 +21,7 @@ class SystemLogs extends Model
     public function __construct()
     {
         parent::__construct();
+        $this->SystemNotifications = new SystemNotifications();
         // Crear directorio de logs si no existe
         if (!is_dir($this->LOGS_PATH)) {
             try {
@@ -79,7 +83,8 @@ class SystemLogs extends Model
 
         // Escribir el log en la base de datos
         $this->saveLog($type, $action, $message, $username, $ipClient, $context);
-
+        //hacer una notificacion
+        $this->SystemNotifications->create(6, "$type", "$action $message by $username");
     }
 
     /**

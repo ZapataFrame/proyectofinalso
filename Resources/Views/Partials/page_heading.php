@@ -11,14 +11,6 @@
  */
 function page_heading(array $config)
 {
-    // aqui puedo implementar algo de los logs. . .
-    if (empty($config['title'])) {
-        throw new InvalidArgumentException('El título es requerido en page_heading');
-    }
-    if ($config['show_button'] && empty($config['button_text'])) {
-        throw new InvalidArgumentException('button_text es requerido cuando show_button=true');
-    }
-
     // Valores por defecto si es que no se escribe uno
     $defaults = [
         'show_button' => false,
@@ -29,6 +21,15 @@ function page_heading(array $config)
 
     // el merge para fucionar los arreglos sobre escribe los valores por defecto
     $config = array_merge($defaults, $config);
+
+    
+    // aqui puedo implementar algo de los logs. . .
+    if (empty($config['title'])) {
+        throw new InvalidArgumentException('El título es requerido en page_heading');
+    }
+    if ($config['show_button'] && empty($config['button_text'])) {
+        throw new InvalidArgumentException('button_text es requerido cuando show_button=true');
+    }
 
     extract($config);
     ?>

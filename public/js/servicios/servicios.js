@@ -1,7 +1,6 @@
 // el base path se tiene que definir antes de importar el js
 const END_POINT_REGISTER = `${BASE_PATH}/servicios/control`;
 async function controlServicio(service, action) {
-  console.log("Entro aqui " + service + " " + action);
   // enviar los datos
   try {
     const formData = new URLSearchParams();
@@ -15,7 +14,6 @@ async function controlServicio(service, action) {
       },
       body: formData.toString(),
     });
-    console.log(await response);
     const res = await response.json();
     if (res.success) {
       alertSuccess("Se realizo la acción");

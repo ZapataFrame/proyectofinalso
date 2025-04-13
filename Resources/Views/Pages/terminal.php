@@ -72,7 +72,7 @@ use Config\Terminal;
         <script>
         var BASE_PATH = "<?= BASE_PATH ?>"
         var TERMINAL_START_URL = "<?= Terminal::START_URL ?>";
-        ;</script>
+        </script>
         
         <script src="<?= BASE_PATH .'/js/terminal/models/Historial.js' ?>"></script>
         <script src="<?= BASE_PATH .'/js/terminal/terminal.js' ?>"></script>

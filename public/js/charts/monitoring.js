@@ -130,7 +130,6 @@ function updateSmallCard(type, value, colorClass) {
 // actualiza badge
 function updateBadge(metricName, metricColor, metricStatus) {
   const badges = document.querySelectorAll(`span[name="${metricName}_badge"]`);
-  console.log(badges);
   badges.forEach((badge) => {
     badge.className = `badge badge-${metricColor}`;
     badge.textContent = metricStatus;

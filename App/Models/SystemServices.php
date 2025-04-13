@@ -86,7 +86,7 @@ class SystemServices
     {
         return $status === 'active' ? 'success' : 'danger';
     }
-    private function stadistics(array $services): array
+    private function stadistics(array $services)
     {
         $stats = [
             'total' => count($services),
@@ -115,7 +115,7 @@ class SystemServices
 
     // el returncode es el codigo de error es mejor qque como lo estaba manejando antes en la terminal 
     // asi que apartir de ahora se hara asi
-    public function controlService(string $service, string $action): bool
+    public function controlService(string $service, string $action)
     {
         $validActions = ['start', 'stop', 'restart'];
         if (!in_array($action, $validActions)) {

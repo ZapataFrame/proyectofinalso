@@ -1,5 +1,16 @@
-var END_POINT_UPLOAD_TO_REPO = `${BASE_PATH}/logs/upload-to-repo`;
+var END_POINT_UPLOAD_TO_REPO = `${BASE_PATH}/view-logs/upload-to-repo`;
+
 async function uploadToRepo() {
+
+  const loader = Swal.fire({
+    title: "Procesando",
+    html: "Realizando push al repositorio...",
+    allowOutsideClick: false,
+    didOpen: () => {
+      Swal.showLoading();
+    },
+  });
+
   try {
     const response = await fetch(END_POINT_UPLOAD_TO_REPO, {
       method: "POST",
@@ -8,8 +19,9 @@ async function uploadToRepo() {
       },
     });
     const res = await response.json();
+    await Swal.close();
     if (res.success) {
-      alertSuccess(res.message + res.command + " " + res.status);
+      alertSuccess(res.message);
     } else {
       alertError(res.message);
     }
@@ -44,5 +56,5 @@ async function filterLogs() {
   var type = type_select.value;
   var lastest = lastest_select.value;
 
-  location.replace(`?type=${type}&lastest=${lastest}`)
+  location.replace(`?type=${type}&lastest=${lastest}`);
 }

@@ -27,18 +27,35 @@ INTERVALE=3600 //intervalo de una hora entre cada auto-push
 DIR="." //Directorio donde se esta ejecutando el script
 MESSAGE=$(date'+%Y-%m-%d %H:%M:%S') //El mensaje del commit sera la fecha
 
-**Consideraciones, he estado pensando en implementar cron para esto y que se ejecute esto cada que el cron decida
 **Se requiere de la configuracion por ssh key, crear una llave,habilitarla y configurarla para que no pida contraseña
+para configurar la llave ssh es necesario hacer...
+1. ssh-keygen -t ed25519 -C "email@upv.edu.mx"
+2. la llave se guardara en ~/.ssh/
+3. cat ~/.ssh/id_ed25519.pub //para copiar la clave
+4. pegar la clave y crear el acceso mediante el ssh key desde gitlab
+5. eval "$(ssh-agent -s)"
+   ssh-add ~/.ssh/id_ed25519
+6. en el repo debes de usar  git remote set-url origin git@gitlab.com:zapataframe/zapatadev/proyectofinalso-logs
 
 Si quieres ejecutar el script por el sistema como un boton es necesario
 saber el usuario desde donde se va a ejecutar
 por ejemplo en php:
+
+Una forma de programar mejor los push de forma automatica es creando una tarea con cron para esto tenemos que 
+1. crontab -e
+
+2. 0 3 * * * /ruta/al/push_logs.sh -d {dirlogs} -o           //los * * * * los puedes modificar para que se acomoden segun el tiempo necesario o si se ejecute cada cierto tiempo investigra mas acerca de esto segun lo requerido
+
 
 > exec(script);
 
 el script se va a ejecuta con el usuario de php, puede ser daemon o www-data o cualquier otro
 
 como en el script va a utilizar git es necesario que el git este configurado para ese usuario
+o podemos forzar el uso de otro usuario para este script por ejemplo 
+1. sudo visudo
+2. agregamos la linea
+
 
 Configuracion inicial
 en el index existe una constante la cual se llama BASE_PATH

@@ -46,7 +46,7 @@ class ServiciosController extends Controller
             }
 
         }catch(Exception $e){
-            $response = ['success' => false, 'message' => "Error en php $e"];
+            $response = ['success' => false, 'message' => "Error en el servidor"];
         }
         echo json_encode($response);
 

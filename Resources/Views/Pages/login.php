@@ -9,26 +9,43 @@
     <meta name="description" content="">
     <meta name="author" content="">
 
-    <title>SB Admin 2 - Login</title>
+    <title>Zapataframe - Login</title>
     <?php include(VIEWS_PATH . "/Templates/styles.php"); ?>
 
 </head>
 
-<body class="bg-gradient-primary">
+<body class="bg-gradient-primary d-flex justify-content-center align-items-center min-vh-100">
 
-    <div class="container">
+    <div class="container row justify-content-center w-100">
 
         <!-- Outer Row -->
-        <div class="row justify-content-center">
-        <!--Faltaria mostrar el status,pero mi enrutador actual no deja hacer eso tendria que hacer que igner los '?'  -->
-            <?= $_GET['status'] ?>
-            <div class="col-xl-4 col-x-4 col-sm-8">
-
+        <div class="row justify-content-center align-items-center col-xl-5 col-sm-10">
+            <div class="w-100 mb-3">
                 <div class="card o-hidden border-0 shadow-lg my-5">
                     <div class="card-body p-0">
+                        <?php
+                        $status = $_GET['status'];
+                        $mensaje;
+                        switch ($status) {
+                            case 'fail':
+                                $mensaje = 'Credenciales invalidas';
+                                break;
+                            case '':
+                                $mensaje = 'Credenciales invalidas';
+                        }
+                        if (isset($status)) { ?>
+
+                            <div class="w-100 bg-secondary text-white text-center py-4"
+                                style="height: 80px; font-size: 1.2rem;">
+                                <span class="d-block h-100 d-flex align-items-center justify-content-center">
+                                    <?= $mensaje ?>
+                                </span>
+                            </div>
+
+                        <?php } ?>
                         <div class="p-5">
                             <div class="text-center">
-                                <h1 class="h4 text-gray-900 mb-4">Bienvenido de nuevo!</h1>
+                                <h1 class="h4 text-gray-900 mb-4">Login</h1>
                             </div>
                             <form method="POST" action="" class="user">
                                 <div class="form-group">
@@ -49,9 +66,6 @@
                                 <input type="submit" value="Login" class="btn btn-primary btn-user btn-block">
                             </form>
                             <hr>
-                            <div class="text-center">
-                                <a class="small" href="forgot-password.html">Forgot Password?</a>
-                            </div>
                         </div>
                     </div>
                 </div>

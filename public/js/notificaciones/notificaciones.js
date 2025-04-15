@@ -41,7 +41,6 @@ function createNotificationElement(notification) {
     notification.is_read ? "" : "font-weight-bold"
   }`;
 
-  console.log("La notificacion id recibida es " + notification.id);
   notificationItem.dataset.id = notification.id;
   notificationItem.onclick = () => markNotificationAsRead(notification.id);
 
@@ -68,6 +67,8 @@ function createNotificationElement(notification) {
 
 // Funcion marcar como leido
 async function markNotificationAsRead(notificationId) {
+  
+  
   const response = await fetch(END_POINT_MARKASREAD, {
     method: "POST",
     headers: {
@@ -84,15 +85,13 @@ async function markNotificationAsRead(notificationId) {
       `button[data-id="${notificationId}"]`
     );
     // le quita estilos para que se vea como si estuviera leido;
-    console.log(notificationItem);
     if (notificationItem) {
-
       // elimina la notificacion
       notificationItem.remove();
 
       // elimina la clase fonr-weight
       //notificationItem.classList.remove("font-weight-bold");
-      
+
       // le quita el evento onclick
       //notificationItem.onclick = null;
 
@@ -104,7 +103,6 @@ async function markNotificationAsRead(notificationId) {
     console.error("Error en la respuesta del servidor");
   }
 }
-
 
 // obtiene la fecha en formato deseado
 function formatDate(dateString) {
@@ -126,6 +124,8 @@ function getNotificationIconClass(type) {
       return "bg-danger";
     case "SERVICE":
       return "bg-warning";
+    case "INFO":
+      return "bg-info";
     default:
       return "bg-primary";
   }
@@ -136,6 +136,8 @@ function getIconByType(type) {
     case "ERROR":
       return "fa-times-circle";
     case "SERVICE":
+      return "fa-info-circle";
+      case "INFO":
       return "fa-info-circle";
     default:
       return "fa-bell";

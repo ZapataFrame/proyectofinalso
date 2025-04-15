@@ -4,6 +4,7 @@ namespace App\Models;
 use Config\Paths;
 use App\Models\SystemLogs;
 use Exception;
+
 /*
  *esta clase para que funcione deben de estar instalados los servicios para que puedan ser accedidos con
  *systemctl show, en las maquinas locales con xampp que no tienen instalados estos servicios no funcionara... 
@@ -11,11 +12,11 @@ use Exception;
 class SystemServices
 {
     private $scripts_path;
-    private $logs;
+    private $SystemLogs;
     public function __construct()
     {
         $this->scripts_path = "sudo " . Paths::SCRIPTS_PATH . "/gestion_servicios.sh";
-        $this->logs = new SystemLogs();
+        $this->SystemLogs = new SystemLogs();
     }
     public function getServices()
     {
@@ -37,33 +38,43 @@ class SystemServices
 
     private function getServiceInfo($serviceName)
     {
-        exec("systemctl show {$serviceName} --no-pager", $output, $returnCode);
+        try {
+            exec("systemctl show {$serviceName} --no-pager", $output, $returnCode);
 
-        if ($returnCode !== 0) {
+            // si hay algun tipo de error, esta vacio, si no hay lineas, o si no se encontro el servicio soltar error
+            if ($returnCode !== 0 || empty($output) || strpos(implode('', $output), 'LoadState=not-found') !== false) {
+                throw new Exception("No se pudo obtener informacion del servicio $serviceName Verifica que este instalado en el sistema", 9);
+            }
+
+            $serviceData = [];
+            foreach ($output as $line) {
+                if (strpos($line, '=') !== false) {
+                    list($key, $value) = explode('=', $line, 2);
+                    $serviceData[$key] = $value;
+                }
+            }
+
+            $activeState = $serviceData['ActiveState'] ?? 'Unknown';
+
             return [
-                'error' => "Servicio no encontrado",
-                'color' => 'danger'
+                'status' => $activeState,
+                'status_detail' => $serviceData['SubState'] ?? '',
+                'color' => $this->calculateColor($activeState),
+                'uptime' => $serviceData['StateChangeTimestamp'] ?? '',
+                'description' => $serviceData['Description'] ?? '',
+                'memory' => $this->memoryFormat($serviceData['MemoryCurrent'] ?? null),//en mb
+            ];
+        } catch (Exception $e) {
+            $this->SystemLogs->logError("Services", $e);
+            return [
+                'status' => 'not Found',
+                'status_detail' => 'Is not downloaded',
+                'color' => 'danger',
+                'uptime' => 'N/A',
+                'description' => 'N/A',
+                'memory' => 'N/A'//en mb'
             ];
         }
-
-        $serviceData = [];
-        foreach ($output as $line) {
-            if (strpos($line, '=') !== false) {
-                list($key, $value) = explode('=', $line, 2);
-                $serviceData[$key] = $value;
-            }
-        }
-
-        $activeState = $serviceData['ActiveState'] ?? 'Unknown';
-
-        return [
-            'status' => $activeState,
-            'status_detail' => $serviceData['SubState'] ?? '',
-            'color' => $this->calculateColor($activeState),
-            'uptime' => $serviceData['StateChangeTimestamp'] ?? '',
-            'description' => $serviceData['Description'] ?? '',
-            'memory' => $this->memoryFormat($serviceData['MemoryCurrent'] ?? null),//en mb
-        ];
     }
 
     /* 
@@ -117,31 +128,40 @@ class SystemServices
     // asi que apartir de ahora se hara asi
     public function controlService(string $service, string $action)
     {
-        $validActions = ['start', 'stop', 'restart'];
-        if (!in_array($action, $validActions)) {
+        try {
+            $validActions = ['start', 'stop', 'restart'];
+            if (!in_array($action, $validActions)) {
+                return false;
+            }
+
+            $command = "systemctl $action $service";
+            $fullCommand = $this->scripts_path . " " . escapeshellarg($command);
+
+            exec($fullCommand, $output, $returnCode);
+
+            $outputStr = implode("\n", $output);
+            $success = $returnCode === 0;
+            $message = ($success) ? "SUCCESS" : "FAILURE";
+
+            // si no es verdadero entonces dio un error el ejecutable
+            if (!$success) {
+                throw new Exception("No se pudo realizar la accion $action al servicio $service", 8);
+            }
+
+            // registrar el evento
+            $this->SystemLogs->logEvent('SERVICE', "$action $service", "$message", [
+                'output' => $outputStr,
+                'return_code' => $returnCode,
+                'command' => $command
+            ]);
+
+
+
+            return true;
+        } catch (Exception $e) {
+            $this->SystemLogs->logError("Services", $e);
             return false;
         }
-
-        $command = "systemctl $action $service";
-        $fullCommand = $this->scripts_path . " " . escapeshellarg($command);
-
-        exec($fullCommand, $output, $returnCode);
-
-        $outputStr = implode("\n", $output);
-        $success = $returnCode === 0;
-        $message = ($success) ? "SUCCESS" : "FAILURE";
-        // registrar el evento
-        $this->logs->logEvent('SERVICE', "$action $service", "$message", [
-            'output' => $outputStr,
-            'return_code' => $returnCode,
-            'command' => $command
-        ]);
-
-        if (!$success) {
-            return false;
-        }
-
-        return true;
     }
 
     // Métodos específicos para mejor semántica

@@ -37,11 +37,6 @@
 
                     page_heading([
                         'title' => "Bienvenido {$username}",
-                        'show_button' => true,
-                        'button_text' => 'Generate Report',
-                        'button_link' => '/reportes/pdf',
-                        'button_color' => 'primary',
-                        'button_icon' => 'fa-file-pdf'
                     ]);
                     ?>
 

@@ -57,6 +57,14 @@ class AuthController extends Controller
         $user = new User($username, md5($password));
 
         header('Content-Type: application/json');
+
+        // si el username ya esta ocupado interrumpir el registro
+        if ($user->findByUsername($username)) {
+            $this->logs->logEvent('AUTH', 'REGISTER', "A_TAKEN", ['username' => $username]);
+            echo json_encode(['success' => false, 'message' => 'El username ya esta tomado']);
+            return;
+        }
+
         // intenta crear el usuario
         if (!$user->create()) {
             $this->logs->logEvent('AUTH', 'REGISTER', "FAILURE", ['username' => $username]);

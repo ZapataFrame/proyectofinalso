@@ -1,5 +1,6 @@
 <?php
 use App\Controllers\Notifications;
+use App\Controllers\Pages\ErrorController;
 use App\Controllers\Pages\ManualesController;
 use App\Models\SystemMetrics;
 use App\Models\SystemNotifications;
@@ -122,5 +123,8 @@ Route::post(
     '/notifications/markasread',
     [Notifications::class, 'markAsRead']
 );
+
+Route::setNotFound([ErrorController::class, 'notFound']);
+
 Route::dispatch();
 ?>

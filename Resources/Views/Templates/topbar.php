@@ -16,9 +16,15 @@ $title = "ZapataFrame";
         <span class="icon text-white-50">
             <i class="fas fa-share"></i>
         </span>
-        <span class="text">Go to repo</span>
+        <span class="text">Project repo</span>
     </a>
 
+    <a href="https://gitlab.com/zapatadev/proyectofinalso-logs" target="_blank" class="btn btn-secondary btn-icon-split ml-2">
+        <span class="icon text-white-50">
+            <i class="fas fa-share"></i>
+        </span>
+        <span class="text">Logs Repo</span>
+    </a>
     <!-- Topbar Navbar -->
     <ul class="navbar-nav ml-auto">
 

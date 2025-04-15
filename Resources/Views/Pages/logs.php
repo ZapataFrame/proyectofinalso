@@ -54,6 +54,7 @@
                                                 <option value="AUTH">Autentificacion</option>
                                                 <option value="SHELL">Consola</option>
                                                 <option value="SERVICE">Servicios</option>
+                                                <option value="INFO">Informacion</option>
                                                 <option value="ERROR">Errores</option>
                                             </select>
                                         </label>

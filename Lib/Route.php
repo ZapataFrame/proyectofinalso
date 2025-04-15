@@ -3,6 +3,7 @@ namespace Lib;
 class Route
 {
     private static $routes = [];
+    private static $notFoundCallback;
 
     public static function get($uri, $callback)
     {
@@ -11,6 +12,10 @@ class Route
     public static function post($uri, $callback)
     {
         self::$routes['POST'][$uri] = $callback;
+    }
+    public static function setNotFound($callback)
+    {
+        self::$notFoundCallback = $callback;
     }
     public static function dispatch()
     {
@@ -52,9 +57,19 @@ class Route
             }
         }
 
-        //implementar la pagina not found
-        echo "404 not found";
-        echo $uri;
+        // Manejo del error 404
+        if (self::$notFoundCallback) {
+            if (is_callable(self::$notFoundCallback)) {
+                call_user_func(self::$notFoundCallback);
+            } elseif (is_array(self::$notFoundCallback)) {
+                $controller = new self::$notFoundCallback[0];
+                $controller->{self::$notFoundCallback[1]}();
+            }
+        } else {
+            // Respuesta por defecto si no hay manejador 404 configurado
+            header("HTTP/1.0 404 Not Found");
+            echo "404 Not Found";
+        }
     }
 }
 

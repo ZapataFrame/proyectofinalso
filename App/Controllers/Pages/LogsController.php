@@ -2,20 +2,19 @@
 namespace App\Controllers\Pages;
 use App\Controllers\Controller;
 use App\Models\Logs;
+use App\Models\SystemLogs;
 use Config\LogsConfig;
 use Config\Paths;
 use Exception;
-
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
 class LogsController extends Controller
 {
 
     private $logs;
+    private $SystemLogs;
     public function __construct()
     {
         $this->logs = new Logs();
+        $this->SystemLogs = new SystemLogs();
     }
     public function index()
     {
@@ -39,31 +38,45 @@ class LogsController extends Controller
     }
     public function getLogsFile()
     {
-        // debe de haber funciones de php mas optima que ejecutar algo
-        $archivos_text = shell_exec("ls " . LogsConfig::ABSOLUTE_LOGS_PATH);
-        $archivos_text = trim($archivos_text);
-        $archivos = explode("\n", $archivos_text);
+        try {
+            // debe de haber funciones de php mas optima que ejecutar algo
+            $archivos_text = shell_exec("ls " . LogsConfig::ABSOLUTE_LOGS_PATH);
+
+            if ($archivos_text == NULL) {
+                throw new Exception("Error al obtener logsfile:La carpeta de logs esta vacia, verifica si en la configuracion esta bien la ruta", 60);
+            }
+
+            $archivos_text = trim($archivos_text);
+            $archivos = explode("\n", $archivos_text);
+        } catch (Exception $e) {
+            $this->SystemLogs->logError("getLogs", $e);
+        }
         return $archivos;
     }
     public function uploadToRepo()
     {
         header('Content-Type: application/json');
         try {
-            $command = Paths::SCRIPTS_PATH . "/push_logs.sh -u zapata -d " . logsConfig::ABSOLUTE_LOGS_PATH . " -o";
-            $status = shell_exec($command);
-            echo json_encode(['success' => true, 'message' => 'Se realizo el push', 'command' => $command, 'status' => $status]);
+            $command = 'sudo -u ' . LogsConfig::USER_GIT_PUSH . ' ' . Paths::SCRIPTS_PATH . "/push_logs.sh -d " . logsConfig::ABSOLUTE_LOGS_PATH . " -o";
+
+            exec($command, $output, $code);
+
+            $outputString = implode("\n", $output);
+
+            // si la ejecucion dio error mandar un error
+            if ($code !== 0) {
+                echo json_encode(['success' => false, 'message' => 'Error al ejecutar']);
+                throw new Exception("Error en script, Verifica que el usuario pueda ejecutar git, output:" . $outputString, $code);
+            }
+
+            //si el codigo es 0 significa que no hay ningun error 
+            echo json_encode(['success' => true, 'message' => 'Se realizo el push']);
+            $this->SystemLogs->logEvent('INFO', 'PUSH_LOGS', 'SUCCESS', ['output' => $outputString, 'code' => $code]);
+
         } catch (Exception $e) {
-            echo json_encode(['success' => false, 'message' => 'Hubo un error al ejecutar']);
-        }
-    }
-    public function startAutomaticUploadToRepo()
-    {
-        header('Content-Type: application/json');
-        try {
-            shell_exec(Paths::SCRIPTS_PATH . "/push_logs.sh -d " . logsConfig::ABSOLUTE_LOGS_PATH . " -i " . logsConfig::AUTO_PUSH_TIME);
-            echo json_encode(['success' => true, 'message' => 'Ahora se realizara un push cada tiempo']);
-        } catch (Exception $e) {
-            echo json_encode(['success' => false, 'message' => 'Hubo un error al ejecutar']);
+            $this->SystemLogs->logError("uploadLogs", $e);
+
+            echo json_encode(['success' => false, 'message' => "Hubo un error al ejecutar"]);
         }
     }
 }

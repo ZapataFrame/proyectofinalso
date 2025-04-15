@@ -83,8 +83,11 @@ class SystemLogs extends Model
 
         // Escribir el log en la base de datos
         $this->saveLog($type, $action, $message, $username, $ipClient, $context);
-        //hacer una notificacion
-        $this->SystemNotifications->create(6, "$type", "$action $message by $username");
+
+        //hacer una notificacion si es importante
+        // if ($type == "ERROR" || $type == "SERVICE" || $type == "INFO") {
+            $this->SystemNotifications->create(6, "$type", "$action $message by $username");
+        // }
     }
 
     /**

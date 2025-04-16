@@ -28,21 +28,23 @@
         Administracion
     </div>
 
-    <!-- Nav Item - Pages Collapse Menu -->
-    <li class="nav-item">
-        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="true"
-            aria-controls="collapseTwo">
-            <i class="fas fa-fw fa-cog"></i>
-            <span>Gestión</span>
-        </a>
-        <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
-            <div class="bg-white py-2 collapse-inner rounded">
-                <h6 class="collapse-header">Gestionar:</h6>
-                <a class="collapse-item" href="<?= BASE_PATH.'/usuarios'?>">Usuarios</a>
-                <a class="collapse-item" href="<?= BASE_PATH.'/servicios'?>">Servicios</a>
+    <?php if ($_SESSION['user']['admin'] == 1) { ?>
+        <!-- Nav Item - Pages Collapse Menu -->
+        <li class="nav-item">
+            <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="true"
+                aria-controls="collapseTwo">
+                <i class="fas fa-fw fa-cog"></i>
+                <span>Gestión</span>
+            </a>
+            <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
+                <div class="bg-white py-2 collapse-inner rounded">
+                    <h6 class="collapse-header">Gestionar:</h6>
+                    <a class="collapse-item" href="<?= BASE_PATH . '/usuarios' ?>">Usuarios</a>
+                    <a class="collapse-item" href="<?= BASE_PATH . '/servicios' ?>">Servicios</a>
+                </div>
             </div>
-        </div>
-    </li>
+        </li>
+    <?php } ?>
 
     <!-- Nav Item - Dashboard -->
     <li class="nav-item">
@@ -54,8 +56,10 @@
         <div id="collapseUtilities" class="collapse" aria-labelledby="headingUtilities" data-parent="#accordionSidebar">
             <div class="bg-white py-2 collapse-inner rounded">
                 <h6 class="collapse-header">Dashboard:</h6>
-                <a class="collapse-item" href="<?= BASE_PATH.'/monitoreo'?>">Monitoreo</a>
-                <a class="collapse-item" href="<?= BASE_PATH.'/view-logs'?>">Logs</a>
+                <a class="collapse-item" href="<?= BASE_PATH . '/monitoreo' ?>">Monitoreo</a>
+                <?php if ($_SESSION['user']['admin'] == 1) { ?>
+                    <a class="collapse-item" href="<?= BASE_PATH . '/view-logs' ?>">Logs</a>
+                <?php } ?>
             </div>
         </div>
     </li>
@@ -70,7 +74,7 @@
 
     <!-- Nav Item - Documentacion -->
     <li class="nav-item">
-        <a class="nav-link" href="<?= BASE_PATH.'/manuales'?>">
+        <a class="nav-link" href="<?= BASE_PATH . '/manuales' ?>">
             <i class="fas fa-fw fa-book"></i>
             <span>Manuales</span></a>
     </li>
@@ -86,7 +90,7 @@
 
     <!-- Nav Item - Soporte -->
     <li class="nav-item">
-        <a class="nav-link" href="<?= BASE_PATH.'/soporte' ?>">
+        <a class="nav-link" href="<?= BASE_PATH . '/soporte' ?>">
             <i class="fas fa-fw fa-headset"></i>
             <span>Soporte</span></a>
     </li>

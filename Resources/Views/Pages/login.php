@@ -24,14 +24,12 @@
                 <div class="card o-hidden border-0 shadow-lg my-5">
                     <div class="card-body p-0">
                         <?php
-                        $status = $_GET['status'];
-                        $mensaje;
+                        $status = $_GET['status'] ?? null;
+                        $mensaje = '';
                         switch ($status) {
                             case 'fail':
                                 $mensaje = 'Credenciales invalidas';
                                 break;
-                            case '':
-                                $mensaje = 'Credenciales invalidas';
                         }
                         if (isset($status)) { ?>
 

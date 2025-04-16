@@ -85,9 +85,9 @@ class SystemLogs extends Model
         $this->saveLog($type, $action, $message, $username, $ipClient, $context);
 
         //hacer una notificacion si es importante
-        // if ($type == "ERROR" || $type == "SERVICE" || $type == "INFO") {
+        if ($type == "ERROR" || $type == "SERVICE" || $type == "INFO") {
             $this->SystemNotifications->create(6, "$type", "$action $message by $username");
-        // }
+        }
     }
 
     /**

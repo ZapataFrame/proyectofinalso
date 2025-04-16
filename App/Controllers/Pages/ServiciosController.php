@@ -37,7 +37,7 @@ class ServiciosController extends Controller
                     $result = $this->SystemServices->restartService($service);
                     break;
                 default:
-                    $response = ['success' => false, 'message' => 'Acción no válida'];
+                    $response = ['success' => false, 'message' => 'Accion no valida'];
             }
             if ($result) {
                 $response = ['success' => true, 'message' => 'Se realizo la accion'];

@@ -43,7 +43,8 @@ class AuthController extends Controller
             'id' => $user->getId(),
             'username' => $user->getUsername(),
             'ip' => $_SERVER['REMOTE_ADDR'],
-            'login_time' => date("Y-m-d H:i:s")
+            'login_time' => date("Y-m-d H:i:s"),
+            'admin' => $user->getPrivileges()
         ];
         ;
     }
@@ -94,6 +95,34 @@ class AuthController extends Controller
             // crea el log 
             $this->logs->logEvent('AUTH', 'DELETE', "SUCCESS", ['id' => $id]);
             echo json_encode(['success' => true, 'message' => 'Usuario eliminado correctamente']);
+        } catch (Exception $e) {
+            // Respuesta de error
+            die(json_encode([
+                'success' => false,
+                'message' => $e->getMessage()
+            ]));
+        }
+    }
+    public function updateSudoPrivileges()
+    {
+        try {
+            $id = urldecode($this->post('id'));
+            $privileges = urldecode($this->post('privileges'));
+
+            // creamos la instancia a la clase 
+            $user = new User();
+            header('Content-Type: application/json');
+
+            // intenta actualizar el usuario
+            if (!$user->updatePrivileges($id, $privileges)) {
+                $this->logs->logEvent('AUTH', 'UPDATE', "FAILURE", ['id' => $id, 'privilegios' => $privileges]);
+                echo json_encode(['success' => false, 'message' => 'No se pudo actualizar el usuario']);
+                return;
+            }
+
+            // crea el log 
+            $this->logs->logEvent('AUTH', 'UPDATE', "SUCCESS", ['id' => $id, 'privilegios' => $privileges]);
+            echo json_encode(['success' => true, 'message' => 'Usuario actualizado correctamente']);
         } catch (Exception $e) {
             // Respuesta de error
             die(json_encode([

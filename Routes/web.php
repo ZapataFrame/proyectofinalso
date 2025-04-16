@@ -110,6 +110,11 @@ Route::post(
     '/delete',
     [AuthController::class, 'delete']
 );
+
+Route::post(
+    '/update-privileges',
+    [AuthController::class, 'updateSudoPrivileges']
+);
 Route::post(
     '/view-logs/upload-to-repo',
     [LogsController::class, 'uploadToRepo']

@@ -73,23 +73,39 @@
                                         <thead class="thead-light">
                                             <tr>
                                                 <th class="text-nowrap text-center">ID</th>
-                                                <th class="text-nowrap">Username</th>
-                                                <th class="text-nowrap">Delete</th>
+                                                <th class="text-nowrap text-center">Username</th>
+                                                <th class="text-nowrap text-center">Admin</th>
+                                                <th class="text-nowrap text-center">Delete</th>
                                             </tr>
                                         </thead>
                                         <tbody>'
                                     . implode('', array_map(function ($user) {
+                                        $isCurrentUser = ($_SESSION['user']['id'] == $user['id']);
+                                        $adminIcon = $user['admin'] ? 'fa-user-tie text-success' : 'fa-user-tie';
+                                        
                                         return '
-                                                <tr>
-                                                    <td class="text-center">' . $user['id'] . '</td>
-                                                    <td>' . $user['usuario'] . '</td>
-                                                    <td class="text-center">
-                                                        <button onClick="deleteUser(' . $user['id'] . ')" class="btn btn-sm btn-outline-danger delete-user" 
-                                                                data-id="' . $user['id'] . '">
-                                                            <i class="fas fa-trash"></i>
-                                                        </button>
-                                                    </td>
-                                                </tr>';
+                                            <tr>
+                                                <td class="text-center">' . $user['id'] . '</td>
+                                                <td>' . $user['usuario'] . '</td>
+                                                <td class="text-center">
+                                                    <input type="checkbox" class="form-check-input" 
+                                                        onChange="' . (!$isCurrentUser ? 'updatePrivileges(' . $user['id'] . ')' : '') . '"  
+                                                        id="check_' . $user['id'] . '" 
+                                                        ' . ($user['admin'] ? 'checked' : '') . '
+                                                        ' . ($isCurrentUser ? 'disabled' : '') . '>
+                                                    <label class="form-check-label ms-2" for="check_' . $user['id'] . '">
+                                                        <i class="fas ' . $adminIcon . '"></i>
+                                                    </label>
+                                                </td>
+                                                <td class="text-center">
+                                                    <button onClick="' . (!$isCurrentUser ? 'deleteUser(' . $user['id'] . ')' : '') . '" 
+                                                            class="btn btn-sm btn-outline-danger delete-user" 
+                                                            data-id="' . $user['id'] . '" 
+                                                            ' . ($isCurrentUser ? 'disabled' : '') . '>
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>';
                                     }, $UseriosData)) .
                                     '</tbody>
                                     </table>

@@ -34,8 +34,6 @@ class Route
         $method = $_SERVER['REQUEST_METHOD'];
 
         foreach (self::$routes[$method] as $route => $callback) {
-            // echo $route . " con " . $uri . "<br>";
-
 
             if ($route == $uri) {
                 // si no esta verificado... en la pagina web(puede interferir con otros proyectos alojados en el mismo el session)
@@ -43,6 +41,25 @@ class Route
                     header("location: " . BASE_PATH . "/login");
                     exit;
                 }
+
+                // podria hacerlo parte de la configuracion...
+                $adminRoutes = [
+                    '/usuarios',
+                    '/servicios',
+                    '/view-logs',
+                    '/register',
+                    '/delete',
+                    '/update-privileges',
+                    '/view-logs/upload-to-repo',
+                    '/servicios/control',
+                    '/get-services',
+                ];
+
+                if (in_array($uri, $adminRoutes) && $_SESSION['user']['admin'] != 1) {
+                    header("Location: " . BASE_PATH . "/home");
+                    exit;
+                }
+
                 if (is_callable($callback)) {
                     $response = $callback();
                 }

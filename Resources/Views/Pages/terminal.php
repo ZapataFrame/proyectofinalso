@@ -1,4 +1,4 @@
-<?php 
+<?php
 use Config\Terminal;
 ?><!DOCTYPE html>
 <html lang="en">
@@ -56,7 +56,7 @@ use Config\Terminal;
                 </div>
                 <!-- End of Main Content -->
 
-                <?php include("../templates/footer.php"); ?>
+                <?php include_once(VIEWS_PATH . "/Templates/footer.php"); ?>
             </div>
             <!-- End of Content Wrapper -->
 
@@ -70,12 +70,12 @@ use Config\Terminal;
         ?>
 
         <script>
-        var BASE_PATH = "<?= BASE_PATH ?>"
-        var TERMINAL_START_URL = "<?= Terminal::START_URL ?>";
+            var BASE_PATH = "<?= BASE_PATH ?>"
+            var TERMINAL_START_URL = "<?= Terminal::START_URL ?>";
         </script>
-        
-        <script src="<?= BASE_PATH .'/js/terminal/models/Historial.js' ?>"></script>
-        <script src="<?= BASE_PATH .'/js/terminal/terminal.js' ?>"></script>
+
+        <script src="<?= BASE_PATH . '/js/terminal/models/Historial.js' ?>"></script>
+        <script src="<?= BASE_PATH . '/js/terminal/terminal.js' ?>"></script>
 
 </body>
 

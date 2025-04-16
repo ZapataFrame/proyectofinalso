@@ -35,7 +35,10 @@ para configurar la llave ssh es necesario hacer...
 4. pegar la clave y crear el acceso mediante el ssh key desde gitlab
 5. eval "$(ssh-agent -s)"
    ssh-add ~/.ssh/id_ed25519
-6. en el repo debes de usar  git remote set-url origin git@gitlab.com:zapataframe/zapatadev/proyectofinalso-logs
+6. en el repo debes de usar  git remote set-url origin git@gitlab.com:zapatadev/proyectofinalso-logs.git
+7. configurar tu usuario y branch, 
+   en el script no tomo en cuenta otras branch que no sean la main git checkout -b main origin/main
+
 
 Si quieres ejecutar el script por el sistema como un boton es necesario
 saber el usuario desde donde se va a ejecutar

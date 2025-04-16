@@ -10,15 +10,16 @@ use Exception;
 
 class TerminalController extends Controller
 {
-    public function index(){
+    public function index()
+    {
         return $this->view('terminal');
     }
 
     // private $logs = new SystemLogs();
     private $SCRIPTS_PATH = Paths::SCRIPTS_PATH;
     private $IS_SUDO_ALLOWED = Terminal::IS_SUDO_ALLOWED;
-    
-// se supone que deberia ser un modelo para que no se vea tanto codigo aqui pero pues.... si ya funciona 
+
+    // se supone que deberia ser un modelo para que no se vea tanto codigo aqui pero pues.... si ya funciona 
     public static function commandHandler()
     {
         $command = urldecode($_POST["command"]);
@@ -34,13 +35,28 @@ class TerminalController extends Controller
             $path2cd = explode(" ", $command)[1];
             self::handleCD($dir, $path2cd);
             return;
-        };
-        
-        // agregar una comprobacion si despues del comando seguira el flujo la aplicacion tales como shutdown,reboot sudo etc
-        // o tambien poner el log antes que se ejecute pero sin el output
+        }
+        ;
+
+        if ($com == "sudo") {
+            if (!self::handleSudo()) {
+                return;
+            }
+        }
+        ;
+
+        $logs = new SystemLogs();
+        $logs->logEvent(
+            'SHELL',
+            'COMMAND',
+            'SUCCESS',
+            [
+                'input' => $command
+            ]
+        );
 
         // Para otros comandos, ejecuta el script Bash
-        $output = self::executeCommand($dir,$command);
+        $output = self::executeCommand($dir, $command);
 
         // dependiendo de como comience el string es el estado asignado
         $status = str_starts_with($output, "SUCCESS") ? "SUCCESS" : "FAILURE";
@@ -49,11 +65,8 @@ class TerminalController extends Controller
         $output = substr($output, 8);
         // devolver el output
         echo $output;
-
-        // Escribir en el log
-        self::logAction($status,$command,$output);
     }
-    
+
     private static function handleCD($dir, $path2cd)
     {
         // si la ruta es absoluta entonces la ruta a cambiar sera solo la ruta absoluta
@@ -73,7 +86,15 @@ class TerminalController extends Controller
         }
         return;
     }
-    
+    private static function handleSudo()
+    {
+        if ($_SESSION['user']['admin'] == true) {
+            return true;
+        }
+        echo "No tienes permisos para ejecutar sudo. . .";
+        return false;
+    }
+
     private static function isAllowdCommand($com)
     {
         $allowed_commands = array_keys(Commands::COMMANDS_DATA);
@@ -83,30 +104,13 @@ class TerminalController extends Controller
         return true;
     }
 
-    private static function logAction($status,$input,$output){
-        try {
-            $logs = new SystemLogs();
-            $logs->logEvent(
-                'SHELL',
-                'COMMAND',
-                $status,
-                [
-                    'input' => $input,
-                    'output' => $output
-                ]
-            );
-        } catch (Exception $e) {
-            // echo "Error inesperado al guardar los logs " . $e;
-        }
-    }
-    
-    private static function executeCommand($dir,$command){
+    private static function executeCommand($dir, $command)
+    {
         $scripts_path = Paths::SCRIPTS_PATH;
         $is_sudo_allowed = Terminal::IS_SUDO_ALLOWED;
-        
-        // si el sudo esta activo poner sudo al inicio sino no poner nada
-        $sudo = $is_sudo_allowed ? "sudo " : "";
 
+        // si el sudo esta activo poner sudo al inicio sino no poner nada
+        $sudo = $is_sudo_allowed && $_SESSION['user']['admin'] == true ? "sudo " : "";
         $fullcommand = $sudo . "$scripts_path/ejecutar_comando.sh " . escapeshellarg($dir) . " " . escapeshellarg($command);
         return shell_exec($fullcommand);
     }

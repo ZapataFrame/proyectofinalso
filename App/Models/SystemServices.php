@@ -137,6 +137,11 @@ class SystemServices
             $command = "systemctl $action $service";
             $fullCommand = $this->scripts_path . " " . escapeshellarg($command);
 
+             // registrar el evento antes de ejecutar el comando
+             $this->SystemLogs->logEvent('SERVICE', "$action $service", "SUCCESS", [
+                'command' => $command
+            ]);
+
             exec($fullCommand, $output, $returnCode);
 
             $outputStr = implode("\n", $output);
@@ -147,15 +152,6 @@ class SystemServices
             if (!$success) {
                 throw new Exception("No se pudo realizar la accion $action al servicio $service", 8);
             }
-
-            // registrar el evento
-            $this->SystemLogs->logEvent('SERVICE', "$action $service", "$message", [
-                'output' => $outputStr,
-                'return_code' => $returnCode,
-                'command' => $command
-            ]);
-
-
 
             return true;
         } catch (Exception $e) {

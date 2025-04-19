@@ -26,7 +26,7 @@ class Route
         $uri = trim($uri, '/');
         $uri = "/$uri";
 
-        // ignorar los ? futuros   agarra nadamas lo primero antes del ?
+        // ignorar los ? futuros, agarra nadamas lo primero antes del ?
         $uri = explode('?', $uri)[0];
 
         $uri = ($uri == '') ? '/' : $uri;
@@ -37,6 +37,7 @@ class Route
 
             if ($route == $uri) {
                 // si no esta verificado... en la pagina web(puede interferir con otros proyectos alojados en el mismo el session)
+                
                 if ($route != '/login' && !isset($_SESSION['auth'])) {
                     header("location: " . BASE_PATH . "/login");
                     exit;
@@ -82,10 +83,6 @@ class Route
                 $controller = new self::$notFoundCallback[0];
                 $controller->{self::$notFoundCallback[1]}();
             }
-        } else {
-            // Respuesta por defecto si no hay manejador 404 configurado
-            header("HTTP/1.0 404 Not Found");
-            echo "404 Not Found";
         }
     }
 }

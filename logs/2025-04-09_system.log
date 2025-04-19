@@ -1,6 +1,0 @@
-[2025-04-09 16:19:35]	[AUTH]	[LOG OUT]	[SUCCESS]	[zapataframe]	[::1]	
-[2025-04-09 16:19:43]	[AUTH]	[LOG IN]	[SUCCESS]	[zapataframe]	[::1]	
-[2025-04-09 16:42:13]	[SHELL]	[COMMAND]	[SUCCESS]	[zapataframe]	[::1]	{"input":"ls","output":"App\nautoload.php\nConfig\ndatabase\ndocuments\nLib\nlogs\npublic\nreadme.md\nResources\nRoutes\nscripts\n"}
-[2025-04-09 16:42:16]	[SHELL]	[COMMAND]	[SUCCESS]	[zapataframe]	[::1]	{"input":"pwd","output":"\/opt\/lampp\/htdocs\/proyectofinal\n"}
-[2025-04-09 18:50:38]	[AUTH]	[LOG IN]	[SUCCESS]	[zapataframe]	[::1]	
-[2025-04-09 19:51:02]	[SHELL]	[COMMAND]	[SUCCESS]	[zapataframe]	[::1]	{"input":"ls","output":"App\nautoload.php\nConfig\ndatabase\ndocuments\nLib\nlogs\npublic\nreadme.md\nResources\nRoutes\nscripts\n"}

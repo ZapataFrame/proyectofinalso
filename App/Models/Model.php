@@ -33,7 +33,7 @@ abstract class Model
         $this->connection->set_charset("utf8mb4");
     }
 
-    protected function prepare(string $sql)
+    protected function prepare($sql)
     {
         $this->stmt = $this->connection->prepare($sql);
         if (!$this->stmt) {
@@ -43,12 +43,12 @@ abstract class Model
         return true;
     }
 
-    protected function bindParams(string $types, ...$params)
+    protected function bindParams($types, ...$params)
     {
         return $this->stmt->bind_param($types, ...$params);
     }
 
-    protected function execute(): bool
+    protected function execute()
     {
         if (!$this->stmt->execute()) {
             $this->lastError = $this->stmt->error;
@@ -139,7 +139,7 @@ abstract class Model
         return $result ?: null;
     }
 
-    public function where(string $column, $value, $orderColumn = 'id', $orderDirection = 'DESC', $limit=50)
+    public function where($column, $value, $orderColumn = 'id', $orderDirection = 'DESC', $limit=50)
     {
         if (!$this->prepare("SELECT * FROM {$this->table} WHERE {$column} = ? ORDER BY {$orderColumn} {$orderDirection} LIMIT {$limit}")) {
             return [];

@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: localhost
--- Tiempo de generación: 16-04-2025 a las 03:07:16
+-- Tiempo de generación: 19-04-2025 a las 02:58:01
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.12
 
@@ -31,11 +31,11 @@ CREATE TABLE `logs` (
   `id` int(11) NOT NULL,
   `date` timestamp NOT NULL DEFAULT current_timestamp(),
   `type` varchar(20) NOT NULL,
-  `action` varchar(255) DEFAULT NULL,
+  `action` varchar(255) NOT NULL,
   `message` text NOT NULL,
   `username` varchar(100) DEFAULT NULL,
   `ip` varchar(50) DEFAULT NULL,
-  `context` text NOT NULL
+  `context` text DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -72,9 +72,7 @@ CREATE TABLE `usuarios` (
 --
 
 INSERT INTO `usuarios` (`id`, `usuario`, `contraseña`, `admin`) VALUES
-(6, 'mario.dev', '2753a65ecf48b231c72486f413e2ecf9', 1),
-(59, 'ZAPATAFRAME', '464b967fa9639aaa660667572679bc76', 1),
-(67, 'user', 'c8837b23ff8aaa8a2dde915473ce0991', 0);
+(69, 'administrador', '91f5167c34c400758115c2a6826ec2e3', 1);
 
 --
 -- Índices para tablas volcadas
@@ -106,7 +104,7 @@ ALTER TABLE `usuarios`
 -- AUTO_INCREMENT de la tabla `logs`
 --
 ALTER TABLE `logs`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT de la tabla `notifications`
@@ -118,7 +116,7 @@ ALTER TABLE `notifications`
 -- AUTO_INCREMENT de la tabla `usuarios`
 --
 ALTER TABLE `usuarios`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=68;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=70;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

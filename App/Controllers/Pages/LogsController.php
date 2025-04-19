@@ -57,7 +57,7 @@ class LogsController extends Controller
     {
         header('Content-Type: application/json');
         try {
-            $command = 'sudo -u ' . LogsConfig::USER_GIT_PUSH . ' ' . Paths::SCRIPTS_PATH . "/push_logs.sh -d " . logsConfig::ABSOLUTE_LOGS_PATH . " -o";
+            $command = 'sudo -u ' . LogsConfig::USER_GIT_PUSH . ' ' . Paths::SCRIPTS_PATH . "/push_logs.sh -d " . logsConfig::ABSOLUTE_LOGS_PATH;
 
             exec($command, $output, $code);
 

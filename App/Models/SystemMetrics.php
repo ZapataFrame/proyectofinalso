@@ -67,6 +67,7 @@ class SystemMetrics
         // otra buena opcion pero sin decimales
         $cpu_used = trim(shell_exec("vmstat 1 1 | tail -1 | awk '{print 100 - $15}'"));
         
+        // rapido pero redondea para abajo, si esta muy bajo se aloca
         //$cpu_used = trim(shell_exec("top -bn1 | grep 'Cpu(s)' | awk '{print $2}'"));
         
         $cpu_count = shell_exec('nproc');

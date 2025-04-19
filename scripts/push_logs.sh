@@ -3,16 +3,12 @@
 # si no tienes idea de como hacer eso checar el manual tecnico en el apartado especifico listo para hacer push
 #
 #OPCIONES POR DEFECTO
-AUTOMATIC=true
-INTERVALE=3600 #1 hora por defecto
 DIR="."
 MESSAGE=$(date '+%Y-%m-%d %H:%M:%S')
 
 while getopts "d:i:om:" flag; do
   case "${flag}" in
   d) DIR=${OPTARG} ;;
-  o) AUTOMATIC=false ;;
-  i) INTERVALE=${OPTARG} ;;
   m) MESSAGE=${OPTARG};;
   esac
 done
@@ -28,12 +24,4 @@ commit-and-push() {
 
 # hace cd al primer parametro (donde estaran los logs)
 cd "$DIR"
-
-if $AUTOMATIC; then
-  while true; do
-    commit-and-push
-    sleep "$INTERVALE"
-  done
-else
-  commit-and-push
-fi
+commit-and-push

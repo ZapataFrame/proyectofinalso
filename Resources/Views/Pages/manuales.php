@@ -29,15 +29,21 @@
 
                 <!-- Begin Page Content -->
                 <div class="container-fluid">
-
                     <?php
                     include VIEWS_PATH . '/Partials/page_heading.php';
                     page_heading([
                         'title' => 'Manuales',
-                        'show_button' => false
+                        'show_button' => true,
+                        'button_text' => 'Cambiar a Manual Técnico',
+                        'button_color' => 'primary',
+                        'button_icon' => 'fa-exchange-alt',
+                        'button_onclick' => 'toggleManual()'
                     ]);
                     ?>
-
+                    <div id="manualContainer">
+                        <embed id="manualViewer" src="<?= BASE_PATH . '/documentos/Manual_Usuario.pdf' ?>"
+                            type="application/pdf" class="w-100 border rounded" style="height: 80vh;" />
+                    </div>
 
                 </div>
                 <!-- End of Main Content -->
@@ -54,7 +60,7 @@
         include(VIEWS_PATH . "/Templates/logout-modal.php");
         include(VIEWS_PATH . "/Templates/scripts.php");
         ?>
-
+        <script src="<?= BASE_PATH . '/js/manuales/manuales.js' ?>"></script>
 </body>
 
 </html>

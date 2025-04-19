@@ -53,21 +53,21 @@
                             'title' => 'Servicios Activos',
                             'value' => "{$servicios['stats']['active']}",
                             'color' => 'success',
-                            'icon' => 'fa-check-circle'  // Icono de verificación para activos
+                            'icon' => 'fa-check-circle'
                         ]);
 
                         small_card([
                             'title' => 'Servicios Inactivos',
                             'value' => "{$servicios['stats']['inactive']}",
                             'color' => 'danger',
-                            'icon' => 'fa-times-circle'  // Icono de "X" para inactivos
+                            'icon' => 'fa-times-circle'
                         ]);
 
                         small_card([
                             'title' => 'Memoria Consumida',
                             'value' => round($servicios['stats']['memory'], 2) . " MB",
                             'color' => 'info',
-                            'icon' => 'fa-memory'  // Icono específico de memoria
+                            'icon' => 'fa-memory'
                         ]);
                         ?>
                     </div>

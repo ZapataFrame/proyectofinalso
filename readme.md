@@ -1,84 +1,145 @@
-Ejecutar comandos con privilegios
-Para habilitar la ejecucion de comandos con privilegios en el sistema se debe de
-realizar una modificacion en el visudo
+# Proyecto final; Administrador de servidor
 
-> sudo visudo
-> Agregar la siguiente linea con tu script
-> daemon ALL=(root) NOPASSWD: /opt/lampp/htdocs/proyectofinal/scripts/gestion_servicios.sh
-> Guardarlo con ctrl + o
+Este proyecto es un administrador de servidor y en el cual podrasrealizar las siguientes acciones:
 
-Ahora ese scipt se puede ejecutar con root sin pedir contraseña...
-por ejemplo
+1. **Gestionar usuarios:**
+   Podras administrar los usuarios, creando, modificando y eliminando usuarios.
+2. **Gestionar servicios:**
+   Podras Iniciar, detener y reiniciar servicios ademas de obtener estadisticas de estos.
+3. **Monitorear servidor:**
+   Monitorea los recursos del sistema en timepo real con una interfaz muy bonita.
+4. **Registro de actividad:**
+   Cuenta con un registro de actividad muy variado en el cual podras filtrar y obtener informacion importante.
 
-> sudo /opt/lampp/htdocs/proyectofinal/scripts/gestion_servicios.sh systemctl start cron
+## Configuración inicial
 
-Automatizacion de push de logs
+Para el funcionamiento de nuestra aplicación web es necesario configurar el proyecto.
 
-Para automatizar el push existe el script push_logs el cual cuenta con las siguientes banderas
--d (directorio donde esta ubicada la carpeta)
--m (mensaje que se va a escribir en el commit)
--i (intervalo de tiempo en el que se va a realizar un auto-push)
--o (solo se ejecutara una vez el autopush)
+### 1. Descarga del proyecto
 
-sus valores por defectos del script son
+```
+cd /var/www/html/
+git clone https://gitlab.com/zapatadev/proyectofinalso
+```
 
-AUTOMATIC=true //Modo automatico (se estara actualizando cada tiempo)
-INTERVALE=3600 //intervalo de una hora entre cada auto-push
-DIR="." //Directorio donde se esta ejecutando el script
-MESSAGE=$(date'+%Y-%m-%d %H:%M:%S') //El mensaje del commit sera la fecha
+### 2. Importar base de datos
 
-**Se requiere de la configuracion por ssh key, crear una llave,habilitarla y configurarla para que no pida contraseña
-para configurar la llave ssh es necesario hacer...
-1. ssh-keygen -t ed25519 -C "email@upv.edu.mx"
-2. la llave se guardara en ~/.ssh/
-3. cat ~/.ssh/id_ed25519.pub //para copiar la clave
-4. pegar la clave y crear el acceso mediante el ssh key desde gitlab
-5. eval "$(ssh-agent -s)"
-   ssh-add ~/.ssh/id_ed25519
-6. en el repo debes de usar  git remote set-url origin git@gitlab.com:zapatadev/proyectofinalso-logs.git
-7. configurar tu usuario y branch, 
-   en el script no tomo en cuenta otras branch que no sean la main git checkout -b main origin/main
+#### 2.1 Desde la consola
 
+```sql
+CREATE DATABASE proyectofinal_so CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+proyectofinal_so </var/www/html/proyectofinalso/proyectofinal_bd.sql
+```
 
-Si quieres ejecutar el script por el sistema como un boton es necesario
-saber el usuario desde donde se va a ejecutar
-por ejemplo en php:
+#### 2.2 Desde phpMyAdmin
 
-Una forma de programar mejor los push de forma automatica es creando una tarea con cron para esto tenemos que 
-1. crontab -e
+- Crear una base de datos con el nombre proyectofinalso (codificación utf8mb4)
+- Importar el archivo proyectofinal_bd.sql
 
-2. 0 3 * * * /ruta/al/push_logs.sh -d {dirlogs} -o           //los * * * * los puedes modificar para que se acomoden segun el tiempo necesario o si se ejecute cada cierto tiempo investigra mas acerca de esto segun lo requerido
+### 3. Configuración de constantes
 
+#### 3.1 Archivos en /Config:
 
-> exec(script);
+- DatabaseConfig.php
 
-el script se va a ejecuta con el usuario de php, puede ser daemon o www-data o cualquier otro
+  ```php
+  const HOST = 'localhost';
+  const USERNAME = 'root';
+  const PASSWORD = '';
+  const NAME = 'proyectofinal_bd';
+  ```
 
-como en el script va a utilizar git es necesario que el git este configurado para ese usuario
-o podemos forzar el uso de otro usuario para este script por ejemplo 
-1. sudo visudo
-2. agregamos la linea
+- LogsConfig.php
 
+  ```php
+  const ABSOLUTE_LOGS_PATH = '/home/zapata/Escritorio/logs/';
+  const RETENTION_DAYS = 1;
+  const FORMAT = "[%s]\t[%s]\t[%s]\t[%s]\t[%s]\t[%s]\t%s\n";
+  const USER_GIT_PUSH = 'zapata';
+  ```
 
-Configuracion inicial
-en el index existe una constante la cual se llama BASE_PATH
-esta constante debe corresponer a la URI del servidor el cual se esta utilizando
+- Paths.php
 
-la URI es lo que va despues del dominio
-por ejemplo teniendo la pagina:
-https://zapataframe.me/proyectofinalso/
+  ```php
+  const SCRIPTS_PATH = APP_ROOT .'/scripts';
+  const BASE_PATH = ‘/proyectofinalso’;
+  ```
 
-la URI donde se aloja el proyecto seria
-/proyectofinalso
+- Terminal.php
 
-Base de datos
-En la carpeta de configuracion existe un archivo llamado DatabaseConfig.php
-la cual contendra las constantes que deben de ser modificadas para acceder
-correctamente a la base de datos y tendras que modificarla segun sea necesario
+  ```php
+  const START_URL = APP_ROOT.'/';
+  const IS_SUDO_ALLOWED = true;
+  ```
 
-const HOST = 'localhost';
-const USERNAME = 'root';
-const PASSWORD = '';
-const NAME = 'proyectofinal_bd';
+- Commands.php
+  ```php
+  const COMMANDS_DATA = [
+     'lsblk' => [
+               'description' => 'Lista los dispositivos de bloque (discos y particiones).',
+               'examples' => [
+                         'lsblk -a' => 'muestre también los dispositivos vacíos'
+                             ]
+                 ],
+                 ...
+      ];
+  ```
 
+### 4. Habilitar sudo en los scripts
 
+#### 4.1 Editar sudoers (sudo visudo) y agregar:
+
+```bash
+www-data ALL=(root) NOPASSWD: /var/www/html/proyectofinalso/scripts/gestion_servicios.sh
+www-data ALL=(root) NOPASSWD: /var/www/html/proyectofinalso/scripts/ejecutar_comando.sh
+www-data ALL=(root) NOPASSWD: /var/www/html/proyectofinalso/scripts/push_logs.sh
+```
+
+### 5. Auto-push y automatización
+
+#### 5.1 Crear directorio de logs e inicializar git
+
+```bash
+git  init
+git  checkout  main
+git  remote  set-url  origin  git@gitlab.com:zapatadev/proyectofinalso-logs.git
+```
+
+#### 5.2 Configuración inicial de git (opcional):
+
+```bash
+git  config  –global  user.name  “username”
+git  config  –global  user.email  “email@.com”
+```
+
+#### 5.3 Permisos para usuario PHP
+
+```bash
+sudo  chown  -R  www-data:www-data  {dirlogs}
+sudo  chmod  -R  755  {dirlogs}
+```
+
+#### 5.4 Generar SSH KEY
+
+```bash
+ssh-keygen  -t  ed25519  -C  "email@.com"
+cat  ~/.ssh/id_ed25519.pub
+#  Pegar  clave  en  GitLab/GitHub
+eval  "$(ssh-agent  -s)"  &&  ssh-add  ~/.ssh/id_ed25519
+```
+
+#### 5.5 Automatizar push con cron
+
+##### 5.5.1 Editar crontab:
+
+```bash
+crontab  -e
+```
+
+##### 5.5.2 Agregar línea (ejemplo para ejecución diaria a las 3:00 AM):
+
+```bash
+0  3  *  *  *  /ruta/al/push_logs.sh  -d  {dirlogs}
+```
+
+Nota: Ajustar ruta y parámetros según necesidad.

@@ -42,7 +42,7 @@
                     ?>
                     <div id="manualContainer">
                         <embed id="manualViewer" src="<?= BASE_PATH . '/documentos/Manual_Usuario.pdf' ?>"
-                            type="application/pdf" class="w-100 border rounded" style="height: 80vh;" />
+                            type="application/pdf" class="w-100 border rounded" style="height: 90vh;" />
                     </div>
 
                 </div>

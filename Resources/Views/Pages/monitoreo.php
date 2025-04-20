@@ -121,12 +121,12 @@
                             ?>
                         </div>
                     </div>
-                    <!-- Memory -->
+                    <!-- Memory usage-->
                     <div class="row mb-4">
                         <div class="col-xl-8 col-lg-3">
                             <?php
                             card([
-                                'header' => "Memory <span name='memory_badge' class='badge'>?</span>",
+                                'header' => "Memory usage <span name='memory_badge' class='badge'>?</span>",
                                 'body' => '
                                     <div class="chart-area">
                                         <canvas id="memoryChart"></canvas>

@@ -1,6 +1,6 @@
 # Proyecto final; Administrador de servidor
 
-Este proyecto es un administrador de servidor y en el cual podrasrealizar las siguientes acciones:
+Este proyecto es un administrador de servidor y en el cual podras realizar las siguientes acciones:
 
 1. **Gestionar usuarios:**
    Podras administrar los usuarios, creando, modificando y eliminando usuarios.
@@ -62,7 +62,7 @@ proyectofinal_so </var/www/html/proyectofinalso/proyectofinal_bd.sql
 
   ```php
   const SCRIPTS_PATH = APP_ROOT .'/scripts';
-  const BASE_PATH = ‘/proyectofinalso’;
+  const BASE_PATH = '/proyectofinalso';
   ```
 
 - Terminal.php
@@ -79,10 +79,10 @@ proyectofinal_so </var/www/html/proyectofinalso/proyectofinal_bd.sql
                'description' => 'Lista los dispositivos de bloque (discos y particiones).',
                'examples' => [
                          'lsblk -a' => 'muestre también los dispositivos vacíos'
-                             ]
-                 ],
-                 ...
-      ];
+                            ]
+                ],
+                ...
+  ];
   ```
 
 ### 4. Habilitar sudo en los scripts

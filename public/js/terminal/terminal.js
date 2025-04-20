@@ -87,7 +87,7 @@ function executeCommand(command) {
       // Checar si el comando es cd para que reciba la respuesta del cd
       if (com == "cd") {
         if (result != "") {
-          directorio_actual = result;
+          directorio_actual = result.trim();;
           output.textContent += "Cambiando al directorio . . .";
         } else {
           output.textContent += "No se encontró el directorio . . .";
